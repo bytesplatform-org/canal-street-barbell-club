@@ -14,26 +14,12 @@ const NOTES = [
   "Tanning bed on site, so there's no second stop on the way home.",
 ];
 
-/** Nelsonville time, ticking every 30s; empty on the server. */
-function useLocalTime() {
-  const [time, setTime] = useState("");
-  useEffect(() => {
-    const fmt = new Intl.DateTimeFormat("en-US", { hour: "numeric", minute: "2-digit", timeZone: "America/New_York" });
-    const set = () => setTime(fmt.format(new Date()));
-    set();
-    const id = setInterval(set, 30_000);
-    return () => clearInterval(id);
-  }, []);
-  return time;
-}
-
 export function Hero() {
   const root = useRef<HTMLElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
   const controls = useRef<HeroPhotoControls>({ reveal: 0, exit: 0 });
   const [note, setNote] = useState(0);
   const [glReady, setGlReady] = useState(false);
-  const time = useLocalTime();
 
   useGSAP(
     () => {
@@ -96,6 +82,12 @@ export function Hero() {
   );
 
   const step = (dir: 1 | -1) => setNote((n) => (n + dir + NOTES.length) % NOTES.length);
+
+  // advance every 3s; any change (auto or a click) restarts the countdown
+  useEffect(() => {
+    const id = setTimeout(() => setNote((n) => (n + 1) % NOTES.length), 3000);
+    return () => clearTimeout(id);
+  }, [note]);
 
   return (
     <section ref={root} id="top" className="sticky top-0 h-svh min-h-[640px] bg-chalk p-2 sm:p-3" aria-label="Welcome">
@@ -187,9 +179,22 @@ export function Hero() {
             </div>
             <div className="mt-3 flex items-center justify-between text-xs text-white/60">
               <span>Nelsonville, Ohio</span>
-              <span className="flex items-center gap-2">
-                <span className="size-1.5 rounded-full bg-lime" />
-                Open now{time && ` · ${time}`}
+              <span className="flex items-center gap-3">
+                <span className="font-mono tabular-nums tracking-[0.12em]">
+                  <span className="text-white">{String(note + 1).padStart(2, "0")}</span> / {String(NOTES.length).padStart(2, "0")}
+                </span>
+                <span className="flex gap-1">
+                  {NOTES.map((_, i) => (
+                    <button
+                      key={i}
+                      type="button"
+                      onClick={() => setNote(i)}
+                      aria-label={`Show note ${i + 1}`}
+                      aria-current={i === note}
+                      className={`h-1 rounded-full transition-all duration-500 ${i === note ? "w-6 bg-lime" : "w-3 bg-white/25 hover:bg-white/50"}`}
+                    />
+                  ))}
+                </span>
               </span>
             </div>
           </div>

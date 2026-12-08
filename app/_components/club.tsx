@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { LINKS, PHOTOS } from "../_lib/site";
 import { gsap, useGSAP, MQ, SplitText } from "./gsap";
 import { ArrowLeft, ArrowRight, ArrowUpRight, Chip, CTA } from "./ui";
@@ -61,6 +61,12 @@ export function Club() {
   const root = useRef<HTMLElement>(null);
   const [{ index, prev }, setNav] = useState({ index: 0, prev: 0 });
   const step = (dir: 1 | -1) => setNav((n) => ({ index: (n.index + dir + ZONES.length) % ZONES.length, prev: n.index }));
+
+  // advance every 3s; any change (auto or an arrow click) restarts the countdown
+  useEffect(() => {
+    const id = setTimeout(() => setNav((n) => ({ index: (n.index + 1) % ZONES.length, prev: n.index })), 3000);
+    return () => clearTimeout(id);
+  }, [index]);
 
   useGSAP(
     () => {
