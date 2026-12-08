@@ -74,7 +74,7 @@ export function Footer() {
   ];
 
   return (
-    <footer ref={root} id="visit" className="relative overflow-hidden bg-ink">
+    <footer ref={root} id="contact" className="relative overflow-hidden bg-ink">
       <div data-inner className="px-5 pt-28 sm:px-10 lg:px-14">
         <div className="mx-auto max-w-[1500px]">
           <div className="flex flex-wrap items-end justify-between gap-10">
