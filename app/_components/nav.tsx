@@ -8,8 +8,8 @@ import { LINKS, NAV } from "../_lib/site";
 import { CTA } from "./ui";
 
 /**
- * Sits on top of the hero like the reference, then turns into a compact
- * frosted bar once the hero is gone, hiding while you scroll down and
+ * Sits on top of the hero like the reference, then splits into three small
+ * frosted capsules (crest, links, actions) once the hero is gone, hiding while you scroll down and
  * coming back when you scroll up. On small screens a full-screen menu.
  */
 export function Nav() {
@@ -50,18 +50,19 @@ export function Nav() {
       <header ref={root} className="group/nav fixed inset-x-0 top-0 z-50 px-4 pt-4 sm:px-7 sm:pt-6">
         <nav
           aria-label="Main"
-          className="mx-auto flex items-center justify-between gap-4 rounded-full px-2 py-1.5 transition-[background-color,box-shadow,backdrop-filter] duration-500 group-[.is-solid]/nav:bg-ink/70 group-[.is-solid]/nav:shadow-[0_10px_40px_-10px_rgba(0,0,0,.6)] group-[.is-solid]/nav:ring-1 group-[.is-solid]/nav:ring-white/10 group-[.is-solid]/nav:backdrop-blur-xl"
+          className="mx-auto flex items-center justify-between gap-4 lg:grid lg:grid-cols-[1fr_auto_1fr]"
         >
-          <a href="#top" className="flex items-center gap-3 pl-1" aria-label="Canal Street Barbell Club, back to top">
+          {/* over the hero these groups float bare; once scrolled each becomes its own glass capsule */}
+          <a href="#top" className="flex items-center justify-self-start rounded-full p-1.5 transition-[background-color,box-shadow,backdrop-filter] duration-500 group-[.is-solid]/nav:bg-ink/90 group-[.is-solid]/nav:shadow-[0_10px_40px_-12px_rgba(0,0,0,.55)] group-[.is-solid]/nav:ring-1 group-[.is-solid]/nav:ring-white/10 group-[.is-solid]/nav:backdrop-blur-xl" aria-label="Canal Street Barbell Club, back to top">
             <Image src="/brand/logo-white.png" alt="" width={900} height={825} className="h-11 w-auto" />
-            <span className="display hidden text-xl leading-none tracking-wide sm:block">
+            <span className="display hidden max-w-[140px] overflow-hidden pl-3 text-xl leading-none tracking-wide whitespace-nowrap transition-[max-width,opacity,padding] duration-500 group-[.is-solid]/nav:max-w-0 group-[.is-solid]/nav:pl-0 group-[.is-solid]/nav:opacity-0 sm:block">
               Canal St.
               <br />
               <span className="text-lime">Barbell</span>
             </span>
           </a>
 
-          <ul className="hidden items-center gap-8 text-sm lg:flex">
+          <ul className="hidden items-center gap-8 rounded-full px-7 py-3.5 text-sm lg:flex transition-[background-color,box-shadow,backdrop-filter] duration-500 group-[.is-solid]/nav:bg-ink/90 group-[.is-solid]/nav:shadow-[0_10px_40px_-12px_rgba(0,0,0,.55)] group-[.is-solid]/nav:ring-1 group-[.is-solid]/nav:ring-white/10 group-[.is-solid]/nav:backdrop-blur-xl">
             {NAV.map((item) => (
               <li key={item.href}>
                 <a href={item.href} className="group relative inline-block py-1 text-bone/80 transition-colors hover:text-bone">
@@ -73,12 +74,12 @@ export function Nav() {
             ))}
           </ul>
 
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-1 justify-self-end rounded-full p-1.5 transition-[background-color,box-shadow,backdrop-filter] duration-500 group-[.is-solid]/nav:bg-ink/90 group-[.is-solid]/nav:shadow-[0_10px_40px_-12px_rgba(0,0,0,.55)] group-[.is-solid]/nav:ring-1 group-[.is-solid]/nav:ring-white/10 group-[.is-solid]/nav:backdrop-blur-xl">
             <a
               href={LINKS.shop}
               target="_blank"
               rel="noopener noreferrer"
-              className="group hidden px-3 py-2 text-sm text-bone/80 hover:text-bone sm:inline-block"
+              className="group hidden px-4 py-2 text-sm text-bone/80 hover:text-bone sm:inline-block"
             >
               <span className="roll">
                 <span data-text="Shop merch">Shop merch</span>
