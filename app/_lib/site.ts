@@ -3,8 +3,7 @@
 export const LINKS = {
   join: "https://canalstreetbarbellclub.gymmasteronline.com/portal/signup",
   shop: "https://canalstreetbarbellclub.gymmasteronline.com/portal/shop/products/2",
-  // TODO: swap for the club's exact Facebook page URL once the client sends it.
-  facebook: "https://www.facebook.com/search/top?q=Canal%20Street%20Barbell%20Club",
+  facebook: "https://www.facebook.com/people/Canal-Street-Barbell-Club/61591473423490/",
   maps: "https://www.google.com/maps/search/?api=1&query=710+Canal+St,+Nelsonville,+OH+45764",
   phone: "tel:+17408189907",
 } as const;
