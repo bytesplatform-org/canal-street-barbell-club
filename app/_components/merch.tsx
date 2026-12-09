@@ -80,7 +80,7 @@ export function Merch() {
                 Shop merch
               </CTA>
               <CTA href={LINKS.join} external variant="light" icon={false}>
-                Become a member
+                Sign up now
               </CTA>
             </div>
           </div>

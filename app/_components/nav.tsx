@@ -87,7 +87,7 @@ export function Nav() {
               <span className="sr-only">(opens in a new tab)</span>
             </a>
             <CTA href={LINKS.join} external variant="light" icon={false} className="hidden !py-2.5 sm:inline-flex">
-              Join now
+              Sign up now
             </CTA>
             <button
               type="button"
@@ -128,7 +128,7 @@ export function Nav() {
         </ul>
         <div className="mt-10 flex flex-wrap gap-3">
           <CTA href={LINKS.join} external tabIndex={open ? 0 : -1}>
-            Join now
+            Sign up now
           </CTA>
           <CTA href={LINKS.shop} external variant="glass" tabIndex={open ? 0 : -1}>
             Shop merch

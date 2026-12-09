@@ -130,7 +130,7 @@ export function Club() {
             </p>
             <div className="mt-9 flex flex-wrap gap-3">
               <CTA href={LINKS.join} external>
-                Become a member
+                Sign up now
               </CTA>
               <CTA href="#amenities" variant="dark" icon={false}>
                 What&apos;s inside

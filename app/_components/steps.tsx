@@ -9,7 +9,7 @@ const STEPS = [
   {
     t: "Sign up online",
     d: "Create your membership in the member portal. It takes a few minutes.",
-    link: { label: "Open the portal", href: LINKS.join, external: true },
+    link: { label: "Sign up now", href: LINKS.join, external: true },
   },
   {
     t: "Pick your plan",
@@ -81,7 +81,7 @@ export function Steps() {
             </h2>
           </div>
           <CTA href={LINKS.join} external className="mb-3">
-            Sign up online
+            Sign up now
           </CTA>
         </div>
 

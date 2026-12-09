@@ -121,7 +121,7 @@ export function Hero() {
           <div className="mt-8 flex flex-wrap items-center gap-3">
             <span data-rise>
               <CTA href={LINKS.join} external>
-                Join the club
+                Sign up now
               </CTA>
             </span>
             <span data-rise>

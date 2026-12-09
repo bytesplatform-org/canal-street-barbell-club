@@ -91,7 +91,7 @@ export function Footer() {
             </div>
             <div className="flex flex-wrap gap-3">
               <CTA href={LINKS.join} external>
-                Sign up online
+                Sign up now
               </CTA>
               <CTA href={LINKS.shop} external variant="glass">
                 Shop merch

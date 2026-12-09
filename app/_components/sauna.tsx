@@ -137,7 +137,7 @@ export function Sauna() {
               <p className={`mt-6 text-sm ${plan.best ? "text-ink/70" : "text-bone/60"}`}>{plan.note}</p>
               <div className="mt-auto pt-8">
                 <CTA href={LINKS.join} external variant={plan.best ? "dark" : "lime"}>
-                  Get started
+                  Sign up now
                 </CTA>
               </div>
             </article>
@@ -159,9 +159,9 @@ export function Sauna() {
             </div>
             <div className="mt-10 flex items-end justify-between">
               <p className="display text-6xl leading-[0.85]">
-                Join
+                Sign up
                 <br />
-                the club
+                now
               </p>
               <span className="grid size-14 place-items-center rounded-full bg-ink text-lime transition-transform duration-700 ease-out-expo group-hover:scale-110 group-hover:rotate-45">
                 <ArrowUpRight className="size-5" />

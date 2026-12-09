@@ -133,7 +133,7 @@ export function Gallery() {
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <CTA href={LINKS.join} external variant="dark">
-                Get your key
+                Sign up now
               </CTA>
               <CTA href={LINKS.maps} external variant="light" className="ring-1 ring-ink/15" icon={false}>
                 {`${CLUB.street}, Nelsonville`}
