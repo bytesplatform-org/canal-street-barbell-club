@@ -1,42 +1,14 @@
 "use client";
 
 import { useId, useRef, useState } from "react";
+import { FAQ_HOME, type QA } from "../_lib/content";
 import { CLUB, LINKS } from "../_lib/site";
 import { gsap, useGSAP, MQ } from "./gsap";
 import { CTA, Eyebrow } from "./ui";
 
-const QA = [
-  {
-    q: "Are you really open 24/7?",
-    a: "Yes. The club is open 24 hours a day, every day of the year, so you can train before work, after a late shift or at 3 AM.",
-  },
-  {
-    q: "Can I use the sauna without a gym membership?",
-    a: "Yes. Sauna-only plans start at $19.99 for a 5 session pack (visits expire 8 weeks after purchase), or $24.99 a month for unlimited sessions. Neither has a signup fee.",
-  },
-  {
-    q: "How do I sign up?",
-    a: "Online, through the member portal. It only takes a few minutes, and current membership plans are listed there.",
-  },
-  {
-    q: "Do you have tanning?",
-    a: `Yes, there's a tanning bed on site. Call the club on ${CLUB.phone} for current tanning options.`,
-  },
-  {
-    q: "Where can I buy club merch?",
-    a: "In the member shop online. Wear the Canal Street mark in the gym or out of it.",
-  },
-  {
-    q: "Where are you?",
-    a: `${CLUB.street}, ${CLUB.city}. The club has been on Canal Street since ${CLUB.founded}.`,
-  },
-];
-
 /** Straight answers to the questions people ask before joining. One open at a time. */
 export function Faq() {
   const root = useRef<HTMLElement>(null);
-  const [open, setOpen] = useState(0);
-  const id = useId();
 
   useGSAP(
     () => {
@@ -78,51 +50,71 @@ export function Faq() {
             <CTA href={LINKS.phone} variant="dark" icon={false}>
               {`Call ${CLUB.phone}`}
             </CTA>
+            <CTA href="/faq" variant="light" className="ring-1 ring-ink/15">
+              All questions
+            </CTA>
           </div>
         </div>
 
-        <ul data-qas className="divide-y divide-ink/10 border-y border-ink/10">
-          {QA.map((item, i) => {
-            const isOpen = open === i;
-            return (
-              <li key={item.q} data-qa>
-                <h3>
-                  <button
-                    type="button"
-                    onClick={() => setOpen(isOpen ? -1 : i)}
-                    aria-expanded={isOpen}
-                    aria-controls={`${id}-${i}`}
-                    className="group flex w-full items-center justify-between gap-6 py-7 text-left"
-                  >
-                    <span className="text-xl font-semibold tracking-tight sm:text-2xl">{item.q}</span>
-                    <span
-                      className={`grid size-11 shrink-0 place-items-center rounded-full transition-colors duration-500 ${isOpen ? "bg-lime text-ink" : "bg-ink/5 text-ink group-hover:bg-ink/10"}`}
-                      aria-hidden
-                    >
-                      <span className="relative block size-3.5">
-                        <span className="absolute top-1/2 left-0 h-0.5 w-full -translate-y-1/2 rounded bg-current" />
-                        <span
-                          className={`absolute top-0 left-1/2 h-full w-0.5 -translate-x-1/2 rounded bg-current transition-transform duration-500 ease-out-expo ${isOpen ? "scale-y-0" : ""}`}
-                        />
-                      </span>
-                    </span>
-                  </button>
-                </h3>
-                {/* grid-rows 0fr → 1fr animates the height without measuring */}
-                <div
-                  id={`${id}-${i}`}
-                  role="region"
-                  className={`grid transition-[grid-template-rows] duration-700 ease-out-expo ${isOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]"}`}
-                >
-                  <div className="overflow-hidden">
-                    <p className={`max-w-[60ch] pb-8 text-lg text-ink/65 transition-opacity duration-500 ${isOpen ? "opacity-100" : "opacity-0"}`}>{item.a}</p>
-                  </div>
-                </div>
-              </li>
-            );
-          })}
-        </ul>
+        <div data-qas>
+          <FaqList items={FAQ_HOME} />
+        </div>
       </div>
     </section>
+  );
+}
+
+/** Accordion of questions, one open at a time. Light (on chalk) or dark (on ink). */
+export function FaqList({ items, tone = "light", first = 0 }: { items: QA[]; tone?: "light" | "dark"; first?: number }) {
+  const [open, setOpen] = useState(first);
+  const id = useId();
+  const dark = tone === "dark";
+
+  return (
+    <ul className={`divide-y border-y ${dark ? "divide-white/10 border-white/10" : "divide-ink/10 border-ink/10"}`}>
+      {items.map((item, i) => {
+        const isOpen = open === i;
+        return (
+          <li key={item.q} data-qa>
+            <h3>
+              <button
+                type="button"
+                onClick={() => setOpen(isOpen ? -1 : i)}
+                aria-expanded={isOpen}
+                aria-controls={`${id}-${i}`}
+                className="group flex w-full items-center justify-between gap-6 py-7 text-left"
+              >
+                <span className="text-xl font-semibold tracking-tight sm:text-2xl">{item.q}</span>
+                <span
+                  className={`grid size-11 shrink-0 place-items-center rounded-full transition-colors duration-500 ${
+                    isOpen ? "bg-lime text-ink" : dark ? "bg-white/5 group-hover:bg-white/10" : "bg-ink/5 text-ink group-hover:bg-ink/10"
+                  }`}
+                  aria-hidden
+                >
+                  <span className="relative block size-3.5">
+                    <span className="absolute top-1/2 left-0 h-0.5 w-full -translate-y-1/2 rounded bg-current" />
+                    <span
+                      className={`absolute top-0 left-1/2 h-full w-0.5 -translate-x-1/2 rounded bg-current transition-transform duration-500 ease-out-expo ${isOpen ? "scale-y-0" : ""}`}
+                    />
+                  </span>
+                </span>
+              </button>
+            </h3>
+            {/* grid-rows 0fr → 1fr animates the height without measuring */}
+            <div
+              id={`${id}-${i}`}
+              role="region"
+              className={`grid transition-[grid-template-rows] duration-700 ease-out-expo ${isOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]"}`}
+            >
+              <div className="overflow-hidden">
+                <p className={`max-w-[60ch] pb-8 text-lg transition-opacity duration-500 ${dark ? "text-bone/65" : "text-ink/65"} ${isOpen ? "opacity-100" : "opacity-0"}`}>
+                  {item.a}
+                </p>
+              </div>
+            </div>
+          </li>
+        );
+      })}
+    </ul>
   );
 }

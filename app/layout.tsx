@@ -1,6 +1,7 @@
 import { InlineScript } from "./_components/inline-script";
 import type { Metadata, Viewport } from "next";
 import { Big_Shoulders, Geist, Geist_Mono } from "next/font/google";
+import { PageTransition } from "./_components/page-transition";
 import { SmoothScroll } from "./_components/smooth-scroll";
 import "./globals.css";
 
@@ -18,15 +19,17 @@ export const viewport: Viewport = {
   themeColor: "#0e0e0e",
 };
 
-const START_AT_TOP = `history.scrollRestoration="manual";if(location.hash)history.replaceState(null,"",location.pathname+location.search);scrollTo(0,0);addEventListener("beforeunload",function(){scrollTo(0,0)});`;
+const START_AT_TOP = `matchMedia("(prefers-reduced-motion: no-preference)").matches&&(document.documentElement.dataset.motion="");history.scrollRestoration="manual";if(location.hash)history.replaceState(null,"",location.pathname+location.search);scrollTo(0,0);addEventListener("beforeunload",function(){scrollTo(0,0)});`;
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${geist.variable} ${geistMono.variable} ${shoulders.variable}`}>
+    <html lang="en" suppressHydrationWarning className={`${geist.variable} ${geistMono.variable} ${shoulders.variable}`}>
       <body className="grain bg-ink text-bone">
-        {/* every load starts at the top: no restored position, no jump to a #section */}
+        {/* every load starts at the top (no restored position, no jump to a #section); also flags motion so page heroes can start hidden */}
         <InlineScript html={START_AT_TOP} />
         <SmoothScroll />
+        {/* before the page, so it can hold a new page's entrance before that page mounts its own */}
+        <PageTransition />
         {children}
       </body>
     </html>

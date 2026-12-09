@@ -1,27 +1,10 @@
 "use client";
 
 import { useRef } from "react";
+import { GYM_MONTHLY, SAUNA_PLANS as PLANS } from "../_lib/content";
 import { LINKS } from "../_lib/site";
 import { gsap, useGSAP, MQ } from "./gsap";
 import { ArrowUpRight, CTA, Eyebrow } from "./ui";
-
-const PLANS = [
-  {
-    name: "5 session pack",
-    price: "19.99",
-    unit: "one time",
-    points: ["No signup fee", "5 sauna visits", "Sauna access only", "Visits expire 8 weeks after purchase"],
-    note: "For when you want to stop in for the heat now and then.",
-  },
-  {
-    name: "1 month unlimited",
-    price: "24.99",
-    unit: "per month",
-    points: ["No signup fee", "Unlimited sauna, 24/7", "Sauna access only", "Renews monthly, billed automatically"],
-    note: "A month of unlimited sessions from the day you sign up.",
-    best: true,
-  },
-];
 
 const COMPARE = [
   { who: "Canal Street Barbell Club", what: "5 session pack, sauna only", lo: 19.99, hi: 19.99, tag: "Best value", us: true },
@@ -154,7 +137,7 @@ export function Sauna() {
               <p className="font-mono text-xs uppercase tracking-[0.18em] text-ink/50">Full club</p>
               <h3 className="mt-2 text-2xl font-semibold tracking-tight">Gym membership</h3>
               <p className="mt-6 max-w-[26ch] text-[15px] text-ink/70">
-                Racks, machines and round-the-clock access to the whole floor, billed monthly. See current plans in the member portal.
+                {`Racks, machines and round-the-clock access to the whole floor, with the sauna and showers included. From $${GYM_MONTHLY[0].price} a month, no signup fee.`}
               </p>
             </div>
             <div className="mt-10 flex items-end justify-between">

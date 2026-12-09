@@ -16,11 +16,12 @@ const ALL = [
   { ...PHOTOS.mirrors, tag: "Leg day" },
 ];
 /** copies of each column's set; enough that the column always overfills the view while it loops */
-const SETS_PER_COL = 3;
+const SETS_PER_COL = 4;
+// every photo appears in exactly one column
 const COLUMNS = [
-  [ALL[0], ALL[1], ALL[2]],
-  [ALL[3], ALL[4], ALL[5]],
-  [ALL[2], ALL[5], ALL[0]],
+  [ALL[0], ALL[1]],
+  [ALL[3], ALL[4]],
+  [ALL[2], ALL[5]],
 ];
 
 /**
@@ -148,10 +149,16 @@ export function Gallery() {
             <div key={ci} data-col-wrap className={ci === 2 ? "hidden sm:block" : undefined}>
               <div data-col className="flex flex-col gap-3 will-change-transform">
                 {Array.from({ length: SETS_PER_COL }, () => col).flat().map((ph, i) => (
-                  <figure key={`${ph.src}-${i}`} className="group relative aspect-[3/4] overflow-hidden rounded-[22px] bg-ink/10" data-cursor="Look">
+                  <figure
+                    key={`${ph.src}-${i}`}
+                    // the loop repeats each set; only the first copy is read out
+                    aria-hidden={i >= col.length || undefined}
+                    className="group relative aspect-[3/4] overflow-hidden rounded-[22px] bg-ink/10"
+                    data-cursor="Look"
+                  >
                     <Image
                       src={ph.src}
-                      alt={i < col.length ? ph.alt : ""}
+                      alt={ph.alt}
                       fill
                       sizes="(min-width: 1024px) 18vw, (min-width: 640px) 33vw, 50vw"
                       className="object-cover transition-transform duration-[1200ms] ease-out-expo group-hover:scale-110"

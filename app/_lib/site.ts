@@ -25,10 +25,21 @@ export const PHOTOS = {
   mirrors: { src: "/images/gym-1.jpg", alt: "Leg machines in front of the mirror wall by the roll-up door" },
 } as const;
 
+/** Main menu: the pages people look for first. */
 export const NAV = [
-  { label: "The Club", href: "#club" },
-  { label: "Amenities", href: "#amenities" },
-  { label: "Sauna", href: "#sauna" },
-  { label: "Gallery", href: "#gallery" },
-  { label: "Visit", href: "#visit" },
+  { label: "Home", href: "/" },
+  { label: "About", href: "/about" },
+  { label: "Memberships", href: "/memberships" },
+  { label: "Sauna", href: "/sauna" },
+  { label: "Tanning", href: "/tanning" },
+  { label: "Gallery", href: "/gallery" },
+  { label: "Contact", href: "/contact" },
+] as const;
+
+/** Everything else, listed in the footer. */
+export const MORE = [
+  { label: "FAQ", href: "/faq" },
+  { label: "Gym rules", href: "/rules" },
+  { label: "Privacy policy", href: "/privacy" },
+  { label: "Terms of use", href: "/terms" },
 ] as const;

@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { ComponentProps, ReactNode } from "react";
 
 type IconProps = { className?: string };
@@ -53,8 +54,10 @@ export function CTA({
   external?: boolean;
   icon?: boolean;
 } & Omit<ComponentProps<"a">, "children">) {
+  // pages on this site go through the router; everything else is a plain link
+  const Tag = href.startsWith("/") ? Link : "a";
   return (
-    <a
+    <Tag
       href={href}
       data-magnetic
       {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
@@ -72,7 +75,7 @@ export function CTA({
         </span>
       )}
       {external && <span className="sr-only">(opens in a new tab)</span>}
-    </a>
+    </Tag>
   );
 }
 
@@ -94,5 +97,49 @@ export function Eyebrow({ children, className = "" }: { children: ReactNode; cla
       <span className="rounded-full inline-block size-2.5 bg-lime" aria-hidden />
       {children}
     </p>
+  );
+}
+
+/**
+ * Display heading split into masked lines. Scroll headings rise line by line
+ * as they enter (see Motion); hero headings rise once on load.
+ */
+export function Lines({
+  lines,
+  accent = [],
+  as: Tag = "h2",
+  hero = false,
+  accentClass = "text-lime",
+  className = "",
+  id,
+}: {
+  lines: string[];
+  accent?: number[];
+  as?: "h1" | "h2" | "h3";
+  hero?: boolean;
+  accentClass?: string;
+  className?: string;
+  id?: string;
+}) {
+  return (
+    <Tag id={id} {...(hero ? {} : { "data-title": "" })} className={`display ${className}`}>
+      {lines.map((line, i) => (
+        <span key={i} className="line-mask block">
+          <span {...(hero ? { "data-hero-line": "" } : {})} className={`block ${accent.includes(i) ? accentClass : ""}`}>
+            {line}
+          </span>
+        </span>
+      ))}
+    </Tag>
+  );
+}
+
+/** A pill-shaped price with the dollar sign raised, as on the sauna cards. */
+export function Price({ value, className = "" }: { value: string; className?: string }) {
+  return (
+    <span className={`display leading-none ${className}`}>
+      <span className="align-top text-[0.45em]">$</span>
+      {value}
+    </span>
   );
 }

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
+import { usePathname } from "next/navigation";
 import Lenis from "lenis";
 import { gsap, ScrollTrigger, MQ } from "./gsap";
 
@@ -34,6 +35,15 @@ export const scrollVelocity = () => lenis?.velocity ?? 0;
  * prefers-reduced-motion so the browser's own scrolling takes over.
  */
 export function SmoothScroll() {
+  const pathname = usePathname();
+
+  // a new page starts at the top, and its scroll triggers measure the new layout
+  useEffect(() => {
+    lenis?.scrollTo(0, { immediate: true, force: true });
+    const id = requestAnimationFrame(() => ScrollTrigger.refresh());
+    return () => cancelAnimationFrame(id);
+  }, [pathname]);
+
   useEffect(() => {
     history.scrollRestoration = "manual";
     window.scrollTo(0, 0);

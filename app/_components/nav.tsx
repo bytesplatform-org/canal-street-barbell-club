@@ -1,6 +1,8 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { gsap, useGSAP, ScrollTrigger, MQ } from "./gsap";
 import { afterIntro } from "../_lib/intro";
@@ -15,6 +17,7 @@ import { CTA } from "./ui";
 export function Nav() {
   const root = useRef<HTMLElement>(null);
   const [open, setOpen] = useState(false);
+  const pathname = usePathname();
 
   useGSAP(
     () => {
@@ -53,23 +56,27 @@ export function Nav() {
           className="mx-auto flex items-center justify-between gap-4 lg:grid lg:grid-cols-[1fr_auto_1fr]"
         >
           {/* over the hero these groups float bare; once scrolled each becomes its own glass capsule */}
-          <a href="#top" className="flex items-center justify-self-start rounded-full p-1.5 transition-[background-color,box-shadow,backdrop-filter] duration-500 group-[.is-solid]/nav:bg-ink/90 group-[.is-solid]/nav:shadow-[0_10px_40px_-12px_rgba(0,0,0,.55)] group-[.is-solid]/nav:ring-1 group-[.is-solid]/nav:ring-white/10 group-[.is-solid]/nav:backdrop-blur-xl" aria-label="Canal Street Barbell Club, back to top">
+          <Link href="/" className="flex items-center justify-self-start rounded-full p-1.5 transition-[background-color,box-shadow,backdrop-filter] duration-500 group-[.is-solid]/nav:bg-ink/90 group-[.is-solid]/nav:shadow-[0_10px_40px_-12px_rgba(0,0,0,.55)] group-[.is-solid]/nav:ring-1 group-[.is-solid]/nav:ring-white/10 group-[.is-solid]/nav:backdrop-blur-xl" aria-label="Canal Street Barbell Club, home">
             <Image src="/brand/logo-white.png" alt="" width={900} height={825} className="h-11 w-auto" />
             <span className="display hidden max-w-[140px] overflow-hidden pl-3 text-xl leading-none tracking-wide whitespace-nowrap transition-[max-width,opacity,padding] duration-500 group-[.is-solid]/nav:max-w-0 group-[.is-solid]/nav:pl-0 group-[.is-solid]/nav:opacity-0 sm:block">
               Canal St.
               <br />
               <span className="text-lime">Barbell</span>
             </span>
-          </a>
+          </Link>
 
           <ul className="hidden items-center gap-8 rounded-full px-7 py-3.5 text-sm lg:flex transition-[background-color,box-shadow,backdrop-filter] duration-500 group-[.is-solid]/nav:bg-ink/90 group-[.is-solid]/nav:shadow-[0_10px_40px_-12px_rgba(0,0,0,.55)] group-[.is-solid]/nav:ring-1 group-[.is-solid]/nav:ring-white/10 group-[.is-solid]/nav:backdrop-blur-xl">
             {NAV.map((item) => (
               <li key={item.href}>
-                <a href={item.href} className="group relative inline-block py-1 text-bone/80 transition-colors hover:text-bone">
+                <Link
+                  href={item.href}
+                  aria-current={pathname === item.href ? "page" : undefined}
+                  className="group relative inline-block py-1 text-bone/80 transition-colors hover:text-bone aria-[current=page]:text-lime"
+                >
                   <span className="roll">
                     <span data-text={item.label}>{item.label}</span>
                   </span>
-                </a>
+                </Link>
               </li>
             ))}
           </ul>
@@ -114,15 +121,16 @@ export function Nav() {
         <ul className="space-y-1">
           {NAV.map((item, i) => (
             <li key={item.href} className="line-mask">
-              <a
+              <Link
                 href={item.href}
+                aria-current={pathname === item.href ? "page" : undefined}
                 onClick={() => setOpen(false)}
                 tabIndex={open ? 0 : -1}
-                className={`display block text-[16vw] transition-transform duration-700 ease-out-expo ${open ? "translate-y-0" : "translate-y-full"}`}
+                className={`display block text-[14vw] transition-transform aria-[current=page]:text-lime duration-700 ease-out-expo ${open ? "translate-y-0" : "translate-y-full"}`}
                 style={{ transitionDelay: open ? `${150 + i * 60}ms` : "0ms" }}
               >
                 {item.label}
-              </a>
+              </Link>
             </li>
           ))}
         </ul>

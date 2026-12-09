@@ -4,7 +4,7 @@ import Image from "next/image";
 import { useRef, useState } from "react";
 import { gsap, useGSAP, MQ } from "./gsap";
 import { setScrollLocked } from "./smooth-scroll";
-import { finishIntro } from "../_lib/intro";
+import { finishIntro, introDone } from "../_lib/intro";
 import { CLUB } from "../_lib/site";
 
 type Hex = { x: number; y: number; d: number };
@@ -46,7 +46,8 @@ export function Loader() {
 
   useGSAP(
     () => {
-      if (window.matchMedia(MQ.reduce).matches) {
+      // played already in this tab (coming back from another page), or reduced motion
+      if (introDone() || window.matchMedia(MQ.reduce).matches) {
         finishIntro();
         setGone(true);
         return;
@@ -61,8 +62,9 @@ export function Loader() {
 
   useGSAP(
     () => {
-      if (!grid) return;
-      const el = root.current!;
+      // gone already: Next keeps a visited page alive and re-runs its effects when you come back
+      if (!grid || !root.current) return;
+      const el = root.current;
       const year = el.querySelector<HTMLElement>("[data-year]")!;
       const counter = { v: CLUB.founded };
       const now = new Date().getFullYear();

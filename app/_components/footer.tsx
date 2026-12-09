@@ -1,7 +1,8 @@
 "use client";
 
+import Link from "next/link";
 import { useRef } from "react";
-import { CLUB, LINKS } from "../_lib/site";
+import { CLUB, LINKS, MORE, NAV } from "../_lib/site";
 import { gsap, useGSAP, MQ } from "./gsap";
 import { scrollToTarget } from "./smooth-scroll";
 import { ArrowUpRight, CTA, Eyebrow } from "./ui";
@@ -107,6 +108,14 @@ export function Footer() {
               </div>
             ))}
           </div>
+
+          <nav aria-label="All pages" className="mt-12 flex flex-wrap gap-x-8 gap-y-3 border-t border-white/10 pt-8 text-sm text-bone/60">
+            {[...NAV, ...MORE].map((p) => (
+              <Link key={p.href} href={p.href} className="hover:text-lime">
+                {p.label}
+              </Link>
+            ))}
+          </nav>
         </div>
 
         <p

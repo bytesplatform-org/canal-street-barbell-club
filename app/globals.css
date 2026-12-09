@@ -82,6 +82,14 @@ body {
   padding-bottom: 0.04em;
 }
 
+/* page heroes start hidden when motion is on (flag set before paint in layout.tsx), then animate in */
+html[data-motion] [data-hero-line] {
+  transform: translateY(140%);
+}
+html[data-motion] [data-hero-fade] {
+  opacity: 0;
+}
+
 /* ---------- rolling label button ---------- */
 .roll {
   position: relative;
@@ -195,5 +203,12 @@ body {
     animation-duration: 0.001ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.001ms !important;
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: scale(0.98);
   }
 }

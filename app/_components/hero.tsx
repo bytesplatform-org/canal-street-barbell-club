@@ -142,7 +142,7 @@ export function Hero() {
               <div className="flex -space-x-3">
                 {[PHOTOS.racks, PHOTOS.hexRoom, PHOTOS.cables].map((p) => (
                   <div key={p.src} className="relative size-11 overflow-hidden rounded-full bg-ash ring-2 ring-chalk">
-                    <Image src={p.src} alt="" fill sizes="44px" className="object-cover" />
+                    <Image src={p.src} alt={p.alt} fill sizes="44px" className="object-cover" />
                   </div>
                 ))}
               </div>
