@@ -7,10 +7,10 @@ import { gsap, useGSAP, MQ } from "./gsap";
 import { ArrowUpRight, CTA, Eyebrow } from "./ui";
 
 const COMPARE = [
-  { who: "Canal Street Barbell Club", what: "5 session pack, sauna only", lo: 19.99, hi: 19.99, tag: "Best value", us: true },
-  { who: "Canal Street Barbell Club", what: "1 month unlimited, sauna only", lo: 24.99, hi: 24.99, tag: "Best value", us: true },
-  { who: "Other local gym, Nelsonville", what: "Monthly membership, sauna + gym", lo: 50, hi: 65, tag: "2–3× more" },
-  { who: "Athens area gym", what: "Monthly membership, sauna + gym", lo: 55, hi: 75, tag: "2–3× more" },
+  { who: "Canal Street Barbell Club", what: "5 session pack, sauna only", lo: Number(PLANS[0].price), hi: Number(PLANS[0].price), tag: "Best value", us: true },
+  { who: "Canal Street Barbell Club", what: "1 month unlimited, sauna only", lo: Number(PLANS[1].price), hi: Number(PLANS[1].price), tag: "Best value", us: true },
+  { who: "Other local gym, Nelsonville", what: "Monthly membership, sauna + gym", lo: 50, hi: 65, tag: "Up to 2× more" },
+  { who: "Athens area gym", what: "Monthly membership, sauna + gym", lo: 55, hi: 75, tag: "Up to 2.5× more" },
   { who: "Wellness or float spa, SE Ohio", what: "Single session", lo: 30, hi: 40, tag: "~2× more per visit" },
 ];
 const MAX = 80;
@@ -86,7 +86,7 @@ export function Sauna() {
               <span className="block">Sauna</span>
             </span>
             <span className="line-mask block">
-              <span className="block text-lime">only.</span>
+              <span className="block text-gold">only.</span>
             </span>
           </h2>
           <p className="max-w-[30ch] pb-3 text-lg text-bone/70">No gym membership needed. Sauna-only plans with no signup fee, on your schedule.</p>
@@ -97,10 +97,10 @@ export function Sauna() {
             <article
               data-plan
               key={plan.name}
-              className={`relative flex flex-col overflow-hidden rounded-[26px] p-7 ${plan.best ? "bg-lime text-ink" : "bg-ash/90 ring-1 ring-white/10"}`}
+              className={`relative flex flex-col overflow-hidden rounded-[26px] p-7 ${plan.best ? "bg-gold text-ink" : "bg-ash/90 ring-1 ring-white/10"}`}
             >
               {plan.best && (
-                <span className="absolute top-6 right-6 rounded-full bg-ink px-3 py-1 font-mono text-[10px] uppercase tracking-[0.18em] text-lime">Best value</span>
+                <span className="absolute top-6 right-6 rounded-full bg-ink px-3 py-1 font-mono text-[10px] uppercase tracking-[0.18em] text-gold">Best value</span>
               )}
               <p className={`font-mono text-xs uppercase tracking-[0.18em] ${plan.best ? "text-ink/60" : "text-bone/50"}`}>Sauna only</p>
               <h3 className="mt-2 text-2xl font-semibold tracking-tight">{plan.name}</h3>
@@ -112,14 +112,14 @@ export function Sauna() {
               <ul className="mt-7 space-y-2.5 text-[15px]">
                 {plan.points.map((pt) => (
                   <li key={pt} className="flex items-center gap-3">
-                    <span className={`rounded-full size-2.5 shrink-0 ${plan.best ? "bg-ink" : "bg-lime"}`} aria-hidden />
+                    <span className={`rounded-full size-2.5 shrink-0 ${plan.best ? "bg-ink" : "bg-gold"}`} aria-hidden />
                     {pt}
                   </li>
                 ))}
               </ul>
               <p className={`mt-6 text-sm ${plan.best ? "text-ink/70" : "text-bone/60"}`}>{plan.note}</p>
               <div className="mt-auto pt-8">
-                <CTA href={LINKS.join} external variant={plan.best ? "dark" : "lime"}>
+                <CTA href={LINKS.join} external variant={plan.best ? "dark" : "gold"}>
                   Sign up now
                 </CTA>
               </div>
@@ -146,7 +146,7 @@ export function Sauna() {
                 <br />
                 now
               </p>
-              <span className="grid size-14 place-items-center rounded-full bg-ink text-lime transition-transform duration-700 ease-out-expo group-hover:scale-110 group-hover:rotate-45">
+              <span className="grid size-14 place-items-center rounded-full bg-ink text-gold transition-transform duration-700 ease-out-expo group-hover:scale-110 group-hover:rotate-45">
                 <ArrowUpRight className="size-5" />
               </span>
             </div>
@@ -158,7 +158,7 @@ export function Sauna() {
         <div data-compare className="mt-24">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <h3 className="display text-[clamp(2.4rem,5vw,4.5rem)]">
-              Compare local <span className="text-lime">sauna options</span>
+              Compare local <span className="text-gold">sauna options</span>
             </h3>
             <p className="max-w-sm text-sm text-bone/55">
               Most local options require a full gym membership or charge $30+ for a single session.
@@ -168,21 +168,21 @@ export function Sauna() {
             {COMPARE.map((c) => (
               <li data-row key={c.what + c.who} className="grid items-center gap-3 py-5 md:grid-cols-[1.1fr_2fr_auto] md:gap-8">
                 <div>
-                  <p className={`font-medium ${c.us ? "text-lime" : ""}`}>{c.who}</p>
+                  <p className={`font-medium ${c.us ? "text-gold" : ""}`}>{c.who}</p>
                   <p className="text-sm text-bone/50">{c.what}</p>
                 </div>
                 <div className="relative h-9 overflow-hidden rounded-full bg-white/[0.04]">
                   <div data-bar className="absolute inset-y-0 left-0 flex origin-left" style={{ width: `${(c.hi / MAX) * 100}%` }}>
-                    <div className={`h-full rounded-l-full ${c.us ? "bg-lime" : "bg-bone/25"}`} style={{ width: `${(c.lo / c.hi) * 100}%` }} />
+                    <div className={`h-full rounded-l-full ${c.us ? "bg-gold" : "bg-bone/25"}`} style={{ width: `${(c.lo / c.hi) * 100}%` }} />
                     {c.hi > c.lo && (
                       <div className="h-full flex-1 rounded-r-full bg-[repeating-linear-gradient(135deg,rgba(239,231,216,.25)_0_6px,transparent_6px_12px)]" />
                     )}
                   </div>
-                  <span data-num data-lo={c.lo} data-hi={c.hi} className={`absolute inset-y-0 right-4 flex items-center font-mono text-sm tabular-nums ${c.us ? "text-lime" : "text-bone/80"}`}>
+                  <span data-num data-lo={c.lo} data-hi={c.hi} className={`absolute inset-y-0 right-4 flex items-center font-mono text-sm tabular-nums ${c.us ? "text-gold" : "text-bone/80"}`}>
                     {c.lo === c.hi ? money(c.lo) : `${money(c.lo)}–${money(c.hi)}`}
                   </span>
                 </div>
-                <p className={`text-sm font-medium md:w-40 md:text-right ${c.us ? "text-lime" : "text-bone/60"}`}>{c.tag}</p>
+                <p className={`text-sm font-medium md:w-40 md:text-right ${c.us ? "text-gold" : "text-bone/60"}`}>{c.tag}</p>
               </li>
             ))}
           </ul>
@@ -191,7 +191,7 @@ export function Sauna() {
         <ul className="mt-16 grid grid-cols-2 gap-3 lg:grid-cols-4">
           {PERKS.map((perk) => (
             <li key={perk.t} className="flex items-center gap-4 rounded-[20px] bg-white/[0.04] p-5 ring-1 ring-white/10">
-              <span className="rounded-full grid size-12 shrink-0 place-items-center bg-lime font-mono text-xs text-ink" aria-hidden>
+              <span className="rounded-full grid size-12 shrink-0 place-items-center bg-gold font-mono text-xs text-ink" aria-hidden>
                 {perk.t.slice(0, 2).toUpperCase()}
               </span>
               <div>

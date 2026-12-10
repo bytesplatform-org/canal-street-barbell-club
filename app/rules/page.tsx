@@ -85,7 +85,7 @@ export default function RulesPage() {
       >
         {/* emergency first, where nobody can miss it */}
         <div data-hero-fade className="mt-16 grid gap-4 lg:mt-24 lg:grid-cols-[1.2fr_1fr]">
-          <div className="rounded-[28px] bg-lime p-8 text-ink sm:p-10">
+          <div className="rounded-[28px] bg-gold p-8 text-ink sm:p-10">
             <p className="font-mono text-xs tracking-[0.18em] text-ink/60 uppercase">In an emergency</p>
             <p className="display mt-4 text-[clamp(4rem,9vw,8rem)]">Call 911.</p>
             <p className="mt-4 max-w-md text-lg text-ink/75">Then tell the dispatcher where you are:</p>
@@ -101,11 +101,11 @@ export default function RulesPage() {
             </p>
           </div>
           <div className="rounded-[28px] bg-ash/80 p-8 ring-1 ring-white/10 sm:p-10">
-            <p className="font-mono text-xs tracking-[0.18em] text-lime uppercase">Training after hours</p>
+            <p className="font-mono text-xs tracking-[0.18em] text-gold uppercase">Training after hours</p>
             <ul className="mt-6 space-y-4 text-lg">
               {AFTER_HOURS.map((a) => (
                 <li key={a} className="flex gap-3">
-                  <span className="mt-2.5 size-2.5 shrink-0 rounded-full bg-lime" aria-hidden />
+                  <span className="mt-2.5 size-2.5 shrink-0 rounded-full bg-gold" aria-hidden />
                   <span className="text-bone/80">{a}</span>
                 </li>
               ))}

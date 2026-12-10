@@ -55,12 +55,12 @@ export default function ContactPage() {
                   >
                     <span className="pt-1.5 font-mono text-[11px] tracking-[0.2em] text-bone/40 uppercase">{w.h}</span>
                     <span>
-                      <span className="block text-2xl leading-tight font-semibold tracking-tight whitespace-pre-line transition-colors group-hover:text-lime">
+                      <span className="block text-2xl leading-tight font-semibold tracking-tight whitespace-pre-line transition-colors group-hover:text-gold">
                         {w.body}
                       </span>
                       <span className="mt-1 block text-sm text-bone/50">{w.note}</span>
                     </span>
-                    <span className="grid size-10 place-items-center rounded-full bg-white/5 transition-[transform,background-color] duration-500 ease-out-expo group-hover:rotate-45 group-hover:bg-lime group-hover:text-ink">
+                    <span className="grid size-10 place-items-center rounded-full bg-white/5 transition-[transform,background-color] duration-500 ease-out-expo group-hover:rotate-45 group-hover:bg-gold group-hover:text-ink">
                       <ArrowUpRight className="size-4" />
                     </span>
                     {w.external && <span className="sr-only">(opens in a new tab)</span>}

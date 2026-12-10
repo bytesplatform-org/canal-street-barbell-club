@@ -7,15 +7,30 @@ import { GalleryGrid, type Shot } from "./gallery-grid";
 
 export const metadata: Metadata = {
   title: "Gallery | Inside Canal Street Barbell Club, Nelsonville OH",
-  description: "Photos from inside Canal Street Barbell Club: power racks, the machine floor, cable stations, the mirror wall and the hexagon-lit training room.",
+  description: "Photos from inside Canal Street Barbell Club: members, power racks, the machine floor, cable stations, the mirror wall and the hexagon-lit training room.",
 };
 
 // each photo once, each with its own caption and alt text
 const SHOTS: Shot[] = [
   {
+    ...PHOTOS.members,
+    tag: "Members",
+    caption: "Members of the club, under the hexagon lights.",
+    span: "sm:col-span-5",
+    aspect: "aspect-[4/5]",
+    position: "50% 55%",
+  },
+  {
     ...PHOTOS.racks,
     tag: "Power racks",
     caption: "Two full racks under the hexagon lights, ready for squats, presses and pulls.",
+    span: "sm:col-span-7 sm:mt-24",
+    aspect: "aspect-[4/3]",
+  },
+  {
+    ...PHOTOS.floor,
+    tag: "Machine floor",
+    caption: "Row after row of pin-loaded machines leading back to the racks.",
     span: "sm:col-span-7",
     aspect: "aspect-[4/3]",
   },
@@ -23,7 +38,7 @@ const SHOTS: Shot[] = [
     ...PHOTOS.hexRoom,
     tag: "The hex room",
     caption: "Daylight from the street-side window and the ceiling everybody asks about.",
-    span: "sm:col-span-5 sm:mt-24",
+    span: "sm:col-span-5 sm:mt-32",
     aspect: "aspect-[4/5]",
     position: "40% 50%",
   },
@@ -36,25 +51,18 @@ const SHOTS: Shot[] = [
     position: "35% 50%",
   },
   {
-    ...PHOTOS.floor,
-    tag: "Machine floor",
-    caption: "Row after row of pin-loaded machines leading back to the racks.",
-    span: "sm:col-span-7 sm:mt-32",
-    aspect: "aspect-[4/3]",
-  },
-  {
     ...PHOTOS.cables,
     tag: "Cable station",
     caption: "Cables and pin-loaded stations against a full mirror wall.",
-    span: "sm:col-span-6",
+    span: "sm:col-span-7 sm:mt-20",
     aspect: "aspect-[5/4]",
   },
   {
     ...PHOTOS.mirrors,
     tag: "Leg day",
     caption: "Leg machines by the mirrors and the roll-up door.",
-    span: "sm:col-span-6 sm:mt-20",
-    aspect: "aspect-[5/4]",
+    span: "sm:col-span-8 sm:col-start-3",
+    aspect: "aspect-[16/9]",
   },
 ];
 
@@ -87,7 +95,7 @@ export default function GalleryPage() {
         </div>
       </section>
 
-      <section className="relative z-10 rounded-t-[40px] bg-lime px-5 py-28 text-ink sm:px-10 lg:px-14" aria-labelledby="share-title">
+      <section className="relative z-10 rounded-t-[40px] bg-gold px-5 py-28 text-ink sm:px-10 lg:px-14" aria-labelledby="share-title">
         <div className="mx-auto flex max-w-[1500px] flex-wrap items-end justify-between gap-10">
           <div>
             <Eyebrow className="text-ink/60 [&>span]:bg-ink">Your photos</Eyebrow>

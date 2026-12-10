@@ -17,7 +17,7 @@ const FLAT = "0 0 0 0 / 0 0 0 0";
 
 /**
  * Page-to-page curtain. Any click on a link to another page of this site plays
- * it: a lime sheet then a black one sweep up with a curved edge, the crest and
+ * it: a gold sheet then a black one sweep up with a curved edge, the crest and
  * the destination's name rise in, the route changes underneath, and the
  * sheets carry on up and away. Back/forward gets the same lift. Off under
  * prefers-reduced-motion.
@@ -115,7 +115,7 @@ export function PageTransition() {
           .to(q("[data-name]"), { yPercent: -120, duration: 0.6, ease: "power3.in" }, 0.25)
           .to(q("[data-mark]"), { autoAlpha: 0, scale: 0.9, rotate: 10, duration: 0.5, ease: "power3.in" }, 0.25)
           .to(q("[data-meta]"), { autoAlpha: 0, duration: 0.3, ease: "none" }, 0.25)
-          // black sheet leaves first, then the lime one, each bending at the trailing edge
+          // black sheet leaves first, then the gold one, each bending at the trailing edge
           .to(q("[data-sheet]").reverse(), { yPercent: -100, borderRadius: CURVE_BOTTOM, duration: 0.9, stagger: 0.09 }, 0.6)
           .add(() => releaseIntro(), 0.95);
       });
@@ -125,10 +125,10 @@ export function PageTransition() {
 
   return (
     <div ref={root} aria-hidden className="pointer-events-none invisible fixed inset-0 z-[95] overflow-hidden">
-      <div data-sheet className="absolute inset-0 bg-lime" />
+      <div data-sheet className="absolute inset-0 bg-gold" />
       <div data-sheet className="absolute inset-0 grid place-items-center overflow-hidden bg-ink">
         <div className="flex flex-col items-center px-6 text-center">
-          <Image data-mark src="/brand/logo-white.png" alt="" width={900} height={825} sizes="140px" className="h-auto w-[min(26vw,120px)]" />
+          <Image data-mark src="/brand/logo-color.png" alt="" width={900} height={825} sizes="140px" className="h-auto w-[min(26vw,120px)]" />
           <div className="line-mask mt-8">
             <p data-name className="display text-[clamp(3.6rem,11vw,10rem)] text-bone">
               {label}
@@ -137,10 +137,10 @@ export function PageTransition() {
           <div data-meta className="mt-8 w-[min(60vw,280px)]">
             <div className="flex justify-between font-mono text-[11px] tracking-[0.2em] text-bone/50 uppercase">
               <span>Canal St.</span>
-              <span className="text-lime">Est. 1993</span>
+              <span className="text-gold">Est. 1993</span>
             </div>
             <div className="mt-3 h-px bg-bone/15">
-              <div data-bar className="h-full origin-left bg-lime" />
+              <div data-bar className="h-full origin-left bg-gold" />
             </div>
           </div>
         </div>

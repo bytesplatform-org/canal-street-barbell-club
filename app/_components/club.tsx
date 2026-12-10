@@ -123,7 +123,7 @@ export function Club() {
             <p data-statement className="text-[clamp(1.75rem,3.2vw,3rem)] leading-[1.08] font-semibold tracking-tight text-balance">
               Welcome to Canal Street Barbell Club, where Nelsonville has trained since 1993, now open{" "}
               <span className="relative isolate inline-block whitespace-nowrap">
-                <span data-mark className="absolute inset-x-[-0.12em] inset-y-[0.08em] -z-10 origin-left rounded-md bg-lime" aria-hidden />
+                <span data-mark className="absolute inset-x-[-0.12em] inset-y-[0.08em] -z-10 origin-left rounded-md bg-gold" aria-hidden />
                 <span className="relative">24 hours a day</span>
               </span>{" "}
               with a sauna, tanning and real iron.
@@ -160,7 +160,7 @@ export function Club() {
                   type="button"
                   onClick={() => step(1)}
                   data-magnetic
-                  className="grid size-12 place-items-center rounded-full bg-ink text-chalk transition-colors hover:bg-lime hover:text-ink"
+                  className="grid size-12 place-items-center rounded-full bg-ink text-chalk transition-colors hover:bg-gold hover:text-ink"
                   aria-label="Next zone"
                 >
                   <ArrowRight />

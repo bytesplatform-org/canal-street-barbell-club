@@ -67,7 +67,7 @@ export function Visit() {
               <span className="block">Find us on</span>
             </span>
             <span className="line-mask block">
-              <span className="block text-lime">Canal Street.</span>
+              <span className="block text-gold">Canal Street.</span>
             </span>
           </h2>
 
@@ -77,7 +77,7 @@ export function Visit() {
                 <dt className="font-mono text-[11px] tracking-[0.2em] text-bone/40 uppercase">{d.h}</dt>
                 <dd className="mt-2 text-lg leading-snug whitespace-pre-line">
                   {d.href ? (
-                    <a href={d.href} className="underline decoration-lime/60 underline-offset-4 hover:decoration-lime">
+                    <a href={d.href} className="underline decoration-gold/60 underline-offset-4 hover:decoration-gold">
                       {d.body}
                     </a>
                   ) : (
@@ -99,7 +99,7 @@ export function Visit() {
         </div>
 
         <div data-map className="relative aspect-[4/3] overflow-hidden rounded-[28px] bg-coal ring-1 ring-white/10 lg:aspect-[5/4]">
-          {/* inverted + desaturated so the map sits in the black/lime palette */}
+          {/* inverted + desaturated so the map sits in the black/gold palette */}
           <iframe
             src={MAP_SRC}
             title={`Map showing ${CLUB.name} at ${CLUB.street}, ${CLUB.city}`}
@@ -112,9 +112,9 @@ export function Visit() {
             href={LINKS.maps}
             target="_blank"
             rel="noopener noreferrer"
-            className="absolute bottom-5 left-5 flex items-center gap-3 rounded-full bg-lime py-2 pr-5 pl-2 text-ink shadow-[0_12px_30px_-10px_rgba(0,0,0,.6)]"
+            className="absolute bottom-5 left-5 flex items-center gap-3 rounded-full bg-gold py-2 pr-5 pl-2 text-ink shadow-[0_12px_30px_-10px_rgba(0,0,0,.6)]"
           >
-            <span className="grid size-9 place-items-center rounded-full bg-ink text-lime" aria-hidden>
+            <span className="grid size-9 place-items-center rounded-full bg-ink text-gold" aria-hidden>
               <svg viewBox="0 0 24 24" className="size-4" fill="currentColor">
                 <path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z" />
               </svg>

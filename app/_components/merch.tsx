@@ -9,7 +9,7 @@ import { CTA, Eyebrow } from "./ui";
 const RING = "Canal Street Barbell Club • Est. 1993 • Nelsonville, Ohio • ";
 
 /**
- * A lime panel that bursts open from a circle out of the light gallery, with
+ * A gold panel that bursts open from a circle out of the light gallery, with
  * the club mark as a spinning stamp that leans toward the pointer.
  */
 export function Merch() {
@@ -60,7 +60,7 @@ export function Merch() {
 
   return (
     <section ref={root} id="merch" className="relative z-10 bg-chalk" aria-labelledby="merch-title">
-      <div data-panel className="relative overflow-hidden bg-lime text-ink [clip-path:circle(110%_at_50%_55%)]">
+      <div data-panel className="relative overflow-hidden bg-gold text-ink [clip-path:circle(110%_at_50%_55%)]">
         <div className="mx-auto grid max-w-[1500px] items-center gap-12 px-6 py-28 sm:px-10 lg:grid-cols-2 lg:px-14 lg:py-36">
           <div>
             <Eyebrow className="text-ink/60 [&>span]:bg-ink">Club merch</Eyebrow>
@@ -91,7 +91,7 @@ export function Merch() {
                 <defs>
                   <path id="merch-ring" d="M200 200m-178 0a178 178 0 1 1 356 0a178 178 0 1 1-356 0" />
                 </defs>
-                <text className="font-mono" fontSize="17" fill="#0e0e0e">
+                <text className="font-mono" fontSize="17" fill="#0b0b0b">
                   <textPath href="#merch-ring" textLength={1110} lengthAdjust="spacing">
                     {RING.toUpperCase()}
                   </textPath>
@@ -105,7 +105,7 @@ export function Merch() {
               rel="noopener noreferrer"
               className="absolute inset-[14%] grid place-items-center rounded-full bg-ink shadow-[0_40px_80px_-20px_rgba(11,10,8,.55)] [transform-style:preserve-3d]"
             >
-              <Image src="/brand/logo-white.png" alt="Canal Street Barbell Club logo" width={900} height={825} className="w-[78%] h-auto [transform:translateZ(40px)]" />
+              <Image src="/brand/logo-color.png" alt="Canal Street Barbell Club logo" width={900} height={825} className="w-[78%] h-auto [transform:translateZ(40px)]" />
               <span className="sr-only">Shop merch (opens in a new tab)</span>
             </a>
           </div>

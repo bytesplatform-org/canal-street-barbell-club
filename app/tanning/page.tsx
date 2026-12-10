@@ -75,7 +75,7 @@ export default function TanningPage() {
               ))}
             </div>
           ) : (
-            <div data-up className="mt-16 grid items-center gap-10 overflow-hidden rounded-[32px] bg-lime p-8 sm:p-12 lg:grid-cols-[1.1fr_1fr]">
+            <div data-up className="mt-16 grid items-center gap-10 overflow-hidden rounded-[32px] bg-gold p-8 sm:p-12 lg:grid-cols-[1.1fr_1fr]">
               <div>
                 <p className="font-mono text-xs tracking-[0.18em] text-ink/60 uppercase">Current packages</p>
                 <p className="display mt-4 text-[clamp(3rem,6vw,6rem)]">One call, all the answers.</p>
@@ -88,7 +88,7 @@ export default function TanningPage() {
                 <ul className="mt-5 space-y-3 text-lg">
                   {ASK.map((a) => (
                     <li key={a} className="flex items-center gap-3">
-                      <span className="size-2.5 shrink-0 rounded-full bg-lime" aria-hidden />
+                      <span className="size-2.5 shrink-0 rounded-full bg-gold" aria-hidden />
                       {a}
                     </li>
                   ))}
@@ -114,7 +114,7 @@ export default function TanningPage() {
           <ul data-stagger="tilt" className="mt-16 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {SAFETY.map((s, i) => (
               <li key={s.t} className="flex min-h-[240px] flex-col justify-between rounded-[26px] bg-ash/80 p-7 ring-1 ring-white/10">
-                <span className="font-mono text-sm text-lime">{String(i + 1).padStart(2, "0")}</span>
+                <span className="font-mono text-sm text-gold">{String(i + 1).padStart(2, "0")}</span>
                 <div>
                   <h3 className="display text-4xl">{s.t}</h3>
                   <p className="mt-3 text-bone/65">{s.d}</p>
@@ -124,7 +124,7 @@ export default function TanningPage() {
           </ul>
 
           <div data-up className="mt-16 rounded-[26px] p-7 ring-1 ring-white/15 sm:p-9">
-            <p className="font-mono text-[11px] tracking-[0.2em] text-lime uppercase">Under 18?</p>
+            <p className="font-mono text-[11px] tracking-[0.2em] text-gold uppercase">Under 18?</p>
             <p className="mt-3 max-w-3xl text-lg text-bone/75">
               Ohio has extra rules for tanning under 18, including parental consent. Call the club before your first session and we&apos;ll tell you what&apos;s needed.
             </p>

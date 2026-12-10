@@ -75,7 +75,7 @@ export default function AboutPage() {
           ].map((s) => (
             <div key={s.k} className="bg-ink p-7 sm:p-9">
               <dt className="font-mono text-[11px] tracking-[0.2em] text-bone/40 uppercase">{s.k}</dt>
-              <dd className="display mt-4 text-[clamp(3.4rem,6vw,6rem)] text-lime tabular-nums">{s.v}</dd>
+              <dd className="display mt-4 text-[clamp(3.4rem,6vw,6rem)] text-gold tabular-nums">{s.v}</dd>
             </div>
           ))}
         </dl>
@@ -101,7 +101,7 @@ export default function AboutPage() {
             </div>
             {CHAPTERS.map((c) => (
               <li key={c.year} data-up className="relative pb-16 pl-14 last:pb-0">
-                <span className="absolute top-1.5 left-0 grid size-6 place-items-center rounded-full bg-lime ring-8 ring-chalk" aria-hidden>
+                <span className="absolute top-1.5 left-0 grid size-6 place-items-center rounded-full bg-gold ring-8 ring-chalk" aria-hidden>
                   <span className="size-2 rounded-full bg-ink" />
                 </span>
                 <p className="font-mono text-xs tracking-[0.2em] text-ink/50 uppercase">{c.year}</p>
@@ -121,7 +121,7 @@ export default function AboutPage() {
           <ul data-stagger="tilt" className="mt-16 grid gap-4 md:grid-cols-3">
             {VALUES.map((v) => (
               <li key={v.n} className="flex min-h-[300px] flex-col justify-between rounded-[26px] bg-ash/80 p-8 ring-1 ring-white/10">
-                <span className="font-mono text-sm text-lime">{v.n}</span>
+                <span className="font-mono text-sm text-gold">{v.n}</span>
                 <div>
                   <h3 className="display text-5xl">{v.t}</h3>
                   <p className="mt-4 max-w-[30ch] text-bone/65">{v.d}</p>
@@ -133,7 +133,7 @@ export default function AboutPage() {
           {/* photos then and now */}
           <div className="mt-28 grid items-center gap-12 lg:grid-cols-2">
             <div className="grid grid-cols-2 gap-3">
-              {[PHOTOS.hexRoom, PHOTOS.floor].map((p, i) => (
+              {[PHOTOS.members, PHOTOS.floor].map((p, i) => (
                 <div key={p.src} data-clip className={`relative overflow-hidden rounded-[24px] bg-coal ${i ? "mt-16 aspect-[3/4]" : "aspect-[3/4]"}`}>
                   <div data-parallax="10" className="absolute -inset-y-[14%] inset-x-0">
                     <Image src={p.src} alt={p.alt} fill sizes="(min-width: 1024px) 25vw, 50vw" className="object-cover" />

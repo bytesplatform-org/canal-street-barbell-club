@@ -4,6 +4,7 @@ import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { startHeroPhoto, type HeroPhotoControls } from "../_gl/hero-photo";
 import { afterIntro } from "../_lib/intro";
+import { SAUNA_PLANS } from "../_lib/content";
 import { CLUB, LINKS, PHOTOS } from "../_lib/site";
 import { gsap, useGSAP, MQ } from "./gsap";
 import { ArrowLeft, ArrowRight, ArrowUpRight, CTA } from "./ui";
@@ -107,7 +108,7 @@ export function Hero() {
         <canvas ref={canvas} className="absolute inset-0 size-full" aria-hidden />
 
         <div data-copy className="absolute inset-x-0 top-[17%] px-5 sm:top-[19%] sm:px-10 lg:px-14">
-          <h1 className="text-[clamp(2.6rem,5.4vw,5.9rem)] leading-[1.02] font-semibold tracking-[-0.035em] text-white">
+          <h1 className="text-[clamp(2.6rem,5.4vw,5.9rem)] leading-[1.02] font-semibold tracking-[-0.035em] text-bone">
             <span data-line className="line-mask block">
               <span className="block">Lift heavier.</span>
             </span>
@@ -191,7 +192,7 @@ export function Hero() {
                       onClick={() => setNote(i)}
                       aria-label={`Show note ${i + 1}`}
                       aria-current={i === note}
-                      className={`h-1 rounded-full transition-all duration-500 ${i === note ? "w-6 bg-lime" : "w-3 bg-white/25 hover:bg-white/50"}`}
+                      className={`h-1 rounded-full transition-all duration-500 ${i === note ? "w-6 bg-gold" : "w-3 bg-white/25 hover:bg-white/50"}`}
                     />
                   ))}
                 </span>
@@ -200,11 +201,11 @@ export function Hero() {
           </div>
 
           {/* sauna offer */}
-          <a data-card href="#sauna" className="group relative flex flex-col justify-end overflow-hidden rounded-[20px] bg-lime p-5 text-ink">
-            <span className="absolute top-4 right-4 grid size-9 place-items-center rounded-full bg-ink text-lime transition-transform duration-500 ease-out-expo group-hover:rotate-45">
+          <a data-card href="#sauna" className="group relative flex flex-col justify-end overflow-hidden rounded-[20px] bg-gold p-5 text-ink">
+            <span className="absolute top-4 right-4 grid size-9 place-items-center rounded-full bg-ink text-gold transition-transform duration-500 ease-out-expo group-hover:rotate-45">
               <ArrowUpRight className="size-4" />
             </span>
-            <p className="pr-12 text-[1.6rem] leading-tight font-semibold tracking-tight">Sauna only from $19.99</p>
+            <p className="pr-12 text-[1.6rem] leading-tight font-semibold tracking-tight">{`Sauna only from $${SAUNA_PLANS[0].price}`}</p>
             <p className="mt-1 text-[13px] text-ink/65">Five visits, no signup fee. Just you and the heat.</p>
           </a>
         </div>

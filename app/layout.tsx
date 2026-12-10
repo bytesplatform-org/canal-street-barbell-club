@@ -16,7 +16,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0e0e0e",
+  themeColor: "#0b0b0b",
 };
 
 const START_AT_TOP = `matchMedia("(prefers-reduced-motion: no-preference)").matches&&(document.documentElement.dataset.motion="");history.scrollRestoration="manual";if(location.hash)history.replaceState(null,"",location.pathname+location.search);scrollTo(0,0);addEventListener("beforeunload",function(){scrollTo(0,0)});`;

@@ -43,7 +43,7 @@ export function Footer() {
     {
       h: "Visit",
       body: (
-        <a href={LINKS.maps} target="_blank" rel="noopener noreferrer" className="group inline-flex items-start gap-2 hover:text-lime">
+        <a href={LINKS.maps} target="_blank" rel="noopener noreferrer" className="group inline-flex items-start gap-2 hover:text-gold">
           <span>
             {CLUB.street}
             <br />
@@ -57,7 +57,7 @@ export function Footer() {
     {
       h: "Call",
       body: (
-        <a href={LINKS.phone} className="hover:text-lime">
+        <a href={LINKS.phone} className="hover:text-gold">
           {CLUB.phone}
         </a>
       ),
@@ -66,7 +66,7 @@ export function Footer() {
     {
       h: "Follow",
       body: (
-        <a href={LINKS.facebook} target="_blank" rel="noopener noreferrer" className="group inline-flex items-center gap-2 hover:text-lime">
+        <a href={LINKS.facebook} target="_blank" rel="noopener noreferrer" className="group inline-flex items-center gap-2 hover:text-gold">
           Facebook <ArrowUpRight className="size-3.5 transition-transform group-hover:rotate-45" />
           <span className="sr-only">(opens in a new tab)</span>
         </a>
@@ -86,7 +86,7 @@ export function Footer() {
                   <span className="block">Your key</span>
                 </span>
                 <span className="line-mask block">
-                  <span className="block text-lime">is waiting.</span>
+                  <span className="block text-gold">is waiting.</span>
                 </span>
               </h2>
             </div>
@@ -111,7 +111,7 @@ export function Footer() {
 
           <nav aria-label="All pages" className="mt-12 flex flex-wrap gap-x-8 gap-y-3 border-t border-white/10 pt-8 text-sm text-bone/60">
             {[...NAV, ...MORE].map((p) => (
-              <Link key={p.href} href={p.href} className="hover:text-lime">
+              <Link key={p.href} href={p.href} className="hover:text-gold">
                 {p.label}
               </Link>
             ))}
@@ -128,7 +128,7 @@ export function Footer() {
               key={i}
               data-ch
               aria-hidden
-              className="inline-block transition-[color,translate] duration-500 ease-out-expo hover:-translate-y-[6%] hover:text-lime"
+              className="inline-block transition-[color,translate] duration-500 ease-out-expo hover:-translate-y-[6%] hover:text-gold"
             >
               {ch}
             </span>

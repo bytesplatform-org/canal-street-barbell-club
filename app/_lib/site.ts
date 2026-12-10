@@ -23,6 +23,7 @@ export const PHOTOS = {
   cables: { src: "/images/gym-3.jpg", alt: "Cable and pin-loaded machines along a mirrored wall" },
   machines: { src: "/images/gym-5.jpg", alt: "Nautilus and PowerLine machines beside two wooden cabins" },
   mirrors: { src: "/images/gym-1.jpg", alt: "Leg machines in front of the mirror wall by the roll-up door" },
+  members: { src: "/images/members.jpg", alt: "Three members under the hexagon lights: two give a thumbs up, one in a vintage club tank top hits a double-biceps pose" },
 } as const;
 
 /** Main menu: the pages people look for first. */

@@ -87,7 +87,7 @@ export function FaqList({ items, tone = "light", first = 0 }: { items: QA[]; ton
                 <span className="text-xl font-semibold tracking-tight sm:text-2xl">{item.q}</span>
                 <span
                   className={`grid size-11 shrink-0 place-items-center rounded-full transition-colors duration-500 ${
-                    isOpen ? "bg-lime text-ink" : dark ? "bg-white/5 group-hover:bg-white/10" : "bg-ink/5 text-ink group-hover:bg-ink/10"
+                    isOpen ? "bg-gold text-ink" : dark ? "bg-white/5 group-hover:bg-white/10" : "bg-ink/5 text-ink group-hover:bg-ink/10"
                   }`}
                   aria-hidden
                 >

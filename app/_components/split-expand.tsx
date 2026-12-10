@@ -60,7 +60,7 @@ export function SplitExpand() {
         </p>
         <p
           data-right
-          className="display pointer-events-none absolute top-1/2 left-[calc(61%+2vw)] -translate-y-1/2 text-[clamp(3.5rem,13vw,15rem)] text-lime"
+          className="display pointer-events-none absolute top-1/2 left-[calc(61%+2vw)] -translate-y-1/2 text-[clamp(3.5rem,13vw,15rem)] text-gold"
         >
           Iron
         </p>
@@ -75,7 +75,7 @@ export function SplitExpand() {
             </span>
             <span data-l className="line-mask block">
               <span className="block">
-                Just <span className="text-lime">iron</span>
+                Just <span className="text-gold">iron</span>
               </span>
             </span>
             <span data-l className="line-mask block">

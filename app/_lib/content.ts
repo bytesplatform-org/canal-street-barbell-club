@@ -3,9 +3,8 @@ import { CLUB } from "./site";
 /**
  * Page copy and prices shared by the homepage and the inner pages.
  *
- * Gym prices come from the club's GymMaster signup portal (checked Dec 2026).
- * Sauna-only prices follow the club's sauna flyer; the portal currently lists
- * $25.99 (5 pack) and $29.99 (monthly), so confirm with the owner which is current.
+ * All prices come from the club's GymMaster signup portal (checked Dec 2026),
+ * which the club treats as the source of truth.
  */
 
 export type Plan = {
@@ -90,14 +89,14 @@ export const DISCOUNT = {
 export const SAUNA_PLANS: Plan[] = [
   {
     name: "5 session pack",
-    price: "19.99",
+    price: "25.99",
     unit: "one time",
     points: ["No signup fee", "5 sauna visits", "Sauna access only", "Visits expire 8 weeks after purchase"],
     note: "For when you want to stop in for the heat now and then.",
   },
   {
     name: "1 month unlimited",
-    price: "24.99",
+    price: "29.99",
     unit: "per month",
     points: ["No signup fee", "Unlimited sauna, 24/7", "Sauna access only", "Renews monthly, billed automatically"],
     note: "A month of unlimited sessions from the day you sign up.",

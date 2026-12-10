@@ -115,11 +115,11 @@ export function GalleryGrid({ shots }: { shots: Shot[] }) {
             <div className="flex items-center justify-between gap-4">
               <p className="max-w-xl text-bone/70">{cur.caption}</p>
               <div className="flex gap-2">
-                <button type="button" onClick={() => step(-1)} className="grid size-12 place-items-center rounded-full bg-white/10 hover:bg-lime hover:text-ink">
+                <button type="button" onClick={() => step(-1)} className="grid size-12 place-items-center rounded-full bg-white/10 hover:bg-gold hover:text-ink">
                   <ArrowLeft />
                   <span className="sr-only">Previous photo</span>
                 </button>
-                <button type="button" onClick={() => step(1)} className="grid size-12 place-items-center rounded-full bg-white/10 hover:bg-lime hover:text-ink">
+                <button type="button" onClick={() => step(1)} className="grid size-12 place-items-center rounded-full bg-white/10 hover:bg-gold hover:text-ink">
                   <ArrowRight />
                   <span className="sr-only">Next photo</span>
                 </button>

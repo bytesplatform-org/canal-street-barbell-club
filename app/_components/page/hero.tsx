@@ -27,7 +27,7 @@ export function PageHero({
     <section id="top" className="relative bg-ink px-5 pt-36 pb-20 sm:px-10 lg:px-14 lg:pt-44">
       <div className="mx-auto max-w-[1500px]">
         <p data-hero-fade className="flex items-center gap-2 font-mono text-[11px] tracking-[0.18em] text-bone/50 uppercase">
-          <span className="inline-block size-2.5 rounded-full bg-lime" aria-hidden />
+          <span className="inline-block size-2.5 rounded-full bg-gold" aria-hidden />
           <span className="hidden sm:inline">Canal Street Barbell Club</span> <span aria-hidden className="hidden sm:inline">/</span> <span className="text-bone/80">{crumb}</span>
         </p>
         <div className="mt-8 grid items-end gap-x-16 gap-y-10 lg:grid-cols-[1.35fr_1fr]">

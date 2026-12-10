@@ -11,7 +11,7 @@ import { CLUB, LINKS } from "../_lib/site";
 const [PACK, MONTH] = SAUNA_PLANS;
 
 export const metadata: Metadata = {
-  title: "Sauna in Nelsonville, OH | Sauna-Only Plans from $19.99 | Canal Street Barbell Club",
+  title: `Sauna in Nelsonville, OH | Sauna-Only Plans from $${PACK.price} | Canal Street Barbell Club`,
   description: `Sauna in Nelsonville, a short drive from Athens, OH. 5 sessions for $${PACK.price} or unlimited for $${MONTH.price}/month, no gym membership and no signup fee. Open 24/7 at ${CLUB.street}.`,
 };
 
@@ -74,7 +74,7 @@ export default function SaunaPage() {
         <dl data-stagger className="mt-20 grid grid-cols-2 gap-px overflow-hidden rounded-[28px] bg-white/10 lg:mt-28 lg:grid-cols-4">
           {STATS.map((s) => (
             <div key={s.k} className="bg-ink p-7 sm:p-9">
-              <dd className="text-lime">{s.money ? <Price value={s.v} className="text-[clamp(3.4rem,6vw,6rem)]" /> : <span className="display text-[clamp(3.4rem,6vw,6rem)] leading-none">{s.v}</span>}</dd>
+              <dd className="text-gold">{s.money ? <Price value={s.v} className="text-[clamp(3.4rem,6vw,6rem)]" /> : <span className="display text-[clamp(3.4rem,6vw,6rem)] leading-none">{s.v}</span>}</dd>
               <dt className="mt-3 font-mono text-[11px] tracking-[0.2em] text-bone/45 uppercase">{s.k}</dt>
             </div>
           ))}
@@ -97,7 +97,7 @@ export default function SaunaPage() {
           </div>
           <ul data-stagger="tilt" className="mt-16 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {WHY.map((w, i) => (
-              <li key={w.t} className={`flex min-h-[280px] flex-col justify-between rounded-[26px] p-7 ${i === 0 ? "bg-lime" : "bg-mist ring-1 ring-ink/10"}`}>
+              <li key={w.t} className={`flex min-h-[280px] flex-col justify-between rounded-[26px] p-7 ${i === 0 ? "bg-gold" : "bg-mist ring-1 ring-ink/10"}`}>
                 <span className="font-mono text-sm text-ink/50">{String(i + 1).padStart(2, "0")}</span>
                 <div>
                   <h3 className="display text-5xl">{w.t}</h3>
@@ -123,12 +123,12 @@ export default function SaunaPage() {
             <article className="rounded-[26px] bg-ash/80 p-8 ring-1 ring-white/10">
               <p className="font-mono text-xs tracking-[0.18em] text-bone/50 uppercase">Now and then</p>
               <p className="mt-6">
-                <Price value={perVisit} className="text-7xl text-lime" />
+                <Price value={perVisit} className="text-7xl text-gold" />
                 <span className="ml-2 text-bone/50">a session</span>
               </p>
               <p className="mt-5 text-bone/65">{`The 5 session pack works out to $${perVisit} a visit. Use all five within 8 weeks.`}</p>
             </article>
-            <article className="rounded-[26px] bg-lime p-8 text-ink">
+            <article className="rounded-[26px] bg-gold p-8 text-ink">
               <p className="font-mono text-xs tracking-[0.18em] text-ink/60 uppercase">Regulars</p>
               <p className="display mt-6 text-7xl leading-none">{breakEven}+ visits</p>
               <p className="mt-5 text-ink/70">{`Coming ${breakEven} or more times a month? Unlimited at $${MONTH.price} costs less than buying packs, and you can come in 24/7.`}</p>
@@ -161,7 +161,7 @@ export default function SaunaPage() {
             </div>
             {ACCESS.map((s, i) => (
               <li key={s.t} data-up className="relative flex flex-col items-center text-center">
-                <span className="relative z-10 grid size-14 place-items-center rounded-full bg-lime font-mono text-sm ring-8 ring-chalk">{String(i + 1).padStart(2, "0")}</span>
+                <span className="relative z-10 grid size-14 place-items-center rounded-full bg-gold font-mono text-sm ring-8 ring-chalk">{String(i + 1).padStart(2, "0")}</span>
                 <div className="mt-8 w-full flex-1 rounded-[26px] bg-mist px-7 py-9 ring-1 ring-ink/10">
                   <h3 className="display text-4xl">{s.t}</h3>
                   <p className="mx-auto mt-4 max-w-[30ch] text-ink/65">{s.d}</p>

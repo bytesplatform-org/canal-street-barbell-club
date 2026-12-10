@@ -1,14 +1,18 @@
 @import "tailwindcss";
 
 @theme {
-  --color-ink: #0e0e0e;
+  /* Logo colours: black #0B0B0B, cream #E4D8BD, vintage gold #A9793E. */
+  --color-ink: #0b0b0b;
   --color-coal: #161616;
   --color-ash: #242424;
   --color-smoke: #3a3a3a;
-  --color-bone: #f4f4f2;
-  --color-chalk: #ffffff;
-  --color-mist: #f0f0ee;
-  --color-lime: #d4ff3f;
+  /* cream: headings and text on black */
+  --color-bone: #e4d8bd;
+  /* cream: light sections and cards */
+  --color-chalk: #e4d8bd;
+  /* lighter cream: cards raised on a cream section */
+  --color-mist: #efe7d6;
+  --color-gold: #a9793e;
 
   --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, monospace;
@@ -44,13 +48,19 @@ body {
   overflow-x: clip;
 }
 
+/* Gold is darker than the old lime, so faded black text on a gold panel drops
+   below readable contrast. Keep it solid there. */
+.bg-gold [class*="text-ink/"] {
+  color: var(--color-ink);
+}
+
 ::selection {
-  background: var(--color-lime);
+  background: var(--color-gold);
   color: var(--color-ink);
 }
 
 :focus-visible {
-  outline: 2px solid var(--color-lime);
+  outline: 2px solid var(--color-gold);
   outline-offset: 3px;
 }
 

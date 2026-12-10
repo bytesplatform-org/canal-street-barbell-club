@@ -5,7 +5,7 @@ import { gsap, useGSAP, MQ } from "./gsap";
 
 /**
  * Pointer-only niceties for mouse and trackpad users:
- * - a lime cursor that grows into a labelled disc over [data-cursor]
+ * - a gold cursor that grows into a labelled disc over [data-cursor]
  * - magnetic pull on [data-magnetic] buttons
  * Renders nothing useful on touch screens or with reduced motion.
  */
@@ -75,10 +75,10 @@ export function Interactions() {
 
   return (
     <div aria-hidden className="pointer-events-none fixed inset-0 z-[80] hidden [@media(hover:hover)_and_(pointer:fine)]:block">
-      <div ref={dot} className="invisible fixed top-0 left-0 size-2 rounded-full bg-lime mix-blend-difference" />
+      <div ref={dot} className="invisible fixed top-0 left-0 size-2 rounded-full bg-gold mix-blend-difference" />
       <div
         ref={ring}
-        className="invisible fixed top-0 left-0 grid size-24 scale-[0.32] place-items-center rounded-full bg-lime text-ink"
+        className="invisible fixed top-0 left-0 grid size-24 scale-[0.32] place-items-center rounded-full bg-gold text-ink"
       >
         <span ref={label} className="invisible font-mono text-[11px] uppercase tracking-[0.16em]" />
       </div>

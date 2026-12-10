@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef } from "react";
+import { SAUNA_PLANS } from "../_lib/content";
 import { CLUB, LINKS } from "../_lib/site";
 import { gsap, useGSAP, MQ } from "./gsap";
 import { ArrowUpRight, CTA, Eyebrow } from "./ui";
@@ -13,7 +14,7 @@ const STEPS = [
   },
   {
     t: "Pick your plan",
-    d: "A full gym membership billed monthly, or a sauna-only plan from $19.99 with no signup fee.",
+    d: `A full gym membership billed monthly, or a sauna-only plan from $${SAUNA_PLANS[0].price} with no signup fee.`,
     link: { label: "See sauna plans", href: "#sauna", external: false },
   },
   {
@@ -24,7 +25,7 @@ const STEPS = [
 ];
 
 /**
- * How to join, in three steps. A lime rail draws across the steps as you
+ * How to join, in three steps. A gold rail draws across the steps as you
  * scroll and each node lights up as the rail reaches it; all scrubbed.
  */
 export function Steps() {
@@ -50,8 +51,8 @@ export function Steps() {
           tl.from(step, { y: 80, autoAlpha: 0, duration: 0.9, ease: "power2.out" }, i * 0.9)
             .fromTo(
               step.querySelector("[data-node]"),
-              { backgroundColor: "#242424", color: "#f4f4f2", scale: 0.8 },
-              { backgroundColor: "#d4ff3f", color: "#0e0e0e", scale: 1, duration: 0.4 },
+              { backgroundColor: "#242424", color: "#e4d8bd", scale: 0.8 },
+              { backgroundColor: "#a9793e", color: "#0b0b0b", scale: 1, duration: 0.4 },
               i * 1.2 + 0.2,
             );
         });
@@ -76,7 +77,7 @@ export function Steps() {
                 <span className="block">Three steps.</span>
               </span>
               <span className="line-mask block">
-                <span className="block text-lime">Then lift.</span>
+                <span className="block text-gold">Then lift.</span>
               </span>
             </h2>
           </div>
@@ -88,12 +89,12 @@ export function Steps() {
         <ol data-steps className="relative mt-20 grid gap-4 md:grid-cols-3">
           {/* the rail runs behind the step nodes on wide screens */}
           <div className="pointer-events-none absolute top-7 right-[16%] left-[16%] hidden h-px bg-white/10 md:block" aria-hidden>
-            <div data-rail className="h-full origin-left bg-lime" />
+            <div data-rail className="h-full origin-left bg-gold" />
           </div>
 
           {STEPS.map((s, i) => (
             <li key={s.t} data-step className="relative flex flex-col items-center text-center">
-              <span data-node className="relative z-10 grid size-14 place-items-center rounded-full bg-lime font-mono text-sm text-ink ring-8 ring-ink">
+              <span data-node className="relative z-10 grid size-14 place-items-center rounded-full bg-gold font-mono text-sm text-ink ring-8 ring-ink">
                 {String(i + 1).padStart(2, "0")}
               </span>
               <div className="mt-8 flex w-full flex-1 flex-col items-center rounded-[26px] bg-ash/70 px-7 py-9 ring-1 ring-white/10">
@@ -102,7 +103,7 @@ export function Steps() {
                 <a
                   href={s.link.href}
                   {...(s.link.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                  className="group mt-8 inline-flex items-center gap-2 text-sm font-medium text-lime"
+                  className="group mt-8 inline-flex items-center gap-2 text-sm font-medium text-gold"
                 >
                   <span className="roll">
                     <span data-text={s.link.label}>{s.link.label}</span>

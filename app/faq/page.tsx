@@ -50,7 +50,7 @@ export default function FaqPage() {
       >
         <nav aria-label="Topics" data-hero-fade className="mt-16 flex flex-wrap gap-2">
           {FAQ_GROUPS.map((g) => (
-            <a key={g.title} href={`#${slug(g.title)}`} className="rounded-full px-5 py-2.5 text-sm ring-1 ring-white/15 transition-colors hover:bg-lime hover:text-ink hover:ring-lime">
+            <a key={g.title} href={`#${slug(g.title)}`} className="rounded-full px-5 py-2.5 text-sm ring-1 ring-white/15 transition-colors hover:bg-gold hover:text-ink hover:ring-gold">
               {g.title}
             </a>
           ))}
@@ -80,7 +80,7 @@ export default function FaqPage() {
             <Lines lines={["Questions", "answered."]} className="mt-6 text-[clamp(3.4rem,8vw,8rem)]" />
             <p data-up className="mt-6 max-w-md text-lg text-bone/65">
               See every plan side by side on the{" "}
-              <Link href="/memberships" className="text-bone underline decoration-lime underline-offset-4">
+              <Link href="/memberships" className="text-bone underline decoration-gold underline-offset-4">
                 memberships page
               </Link>
               , or sign up now.

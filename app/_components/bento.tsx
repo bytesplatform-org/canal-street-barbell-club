@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useRef, type ReactNode } from "react";
+import { SAUNA_PLANS } from "../_lib/content";
 import { CLUB, LINKS, PHOTOS } from "../_lib/site";
 import { gsap, useGSAP, MQ } from "./gsap";
 import { ArrowUpRight, Eyebrow } from "./ui";
@@ -59,7 +60,7 @@ function Tile({ className = "", children, href }: { className?: string; children
   const spot = (
     <span
       className="pointer-events-none absolute inset-0 -z-10 opacity-0 transition-opacity duration-500 group-hover:opacity-100"
-      style={{ background: "radial-gradient(240px circle at var(--mx,50%) var(--my,50%), rgba(212,255,63,.16), transparent 70%)" }}
+      style={{ background: "radial-gradient(240px circle at var(--mx,50%) var(--my,50%), rgba(169,121,62,.22), transparent 70%)" }}
       aria-hidden
     />
   );
@@ -136,7 +137,7 @@ export function Bento() {
         <div>
           <Eyebrow className="text-ink/60">What&apos;s inside</Eyebrow>
           <h2 className="display mt-5 text-[clamp(3rem,7vw,7rem)]">
-            Everything <span className="rounded-xl bg-lime px-2">you need.</span>
+            Everything <span className="rounded-xl bg-gold px-2">you need.</span>
             <br />
             Nothing you don&apos;t.
           </h2>
@@ -163,7 +164,7 @@ export function Bento() {
           </div>
         </Tile>
         <Tile className="flex items-end lg:row-start-3">
-          <p className="display text-[5.5rem] leading-[0.8] text-lime">
+          <p className="display text-[5.5rem] leading-[0.8] text-gold">
             <span className="block text-sm font-normal tracking-[0.2em] text-bone/60 font-mono normal-case">Est.</span>
             {CLUB.founded}
           </p>
@@ -189,7 +190,7 @@ export function Bento() {
           <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_45%,rgba(14,14,14,.15),rgba(14,14,14,.72)_70%)]" />
           <div data-mono className="pointer-events-none absolute inset-0 flex items-center justify-center">
             <div data-crest className="relative w-[64%] max-w-[340px]">
-              <Image src="/brand/logo-white.png" alt="Canal Street Barbell Club crest" width={900} height={825} sizes="340px" className="relative h-auto w-full drop-shadow-[0_18px_40px_rgba(0,0,0,.55)]" />
+              <Image src="/brand/logo-color.png" alt="Canal Street Barbell Club crest" width={900} height={825} sizes="340px" className="relative h-auto w-full drop-shadow-[0_18px_40px_rgba(0,0,0,.55)]" />
             </div>
           </div>
         </div>
@@ -212,13 +213,13 @@ export function Bento() {
             <p className="text-xl leading-tight font-medium sm:text-2xl">Club merch.</p>
             <p className="mt-2 text-sm text-bone/60">Wear the Canal Street mark. Order from the member shop.</p>
           </div>
-          <ArrowUpRight className="size-5 text-lime transition-transform duration-500 group-hover:rotate-45" />
+          <ArrowUpRight className="size-5 text-gold transition-transform duration-500 group-hover:rotate-45" />
         </Tile>
         <Tile className="flex items-end lg:col-start-5 lg:row-start-3">
           <p className="text-lg leading-tight font-medium">
             Sauna-only plans
             <br />
-            <span className="text-lime">from $19.99</span>
+            <span className="text-gold">{`from $${SAUNA_PLANS[0].price}`}</span>
           </p>
         </Tile>
         <a
@@ -226,14 +227,14 @@ export function Bento() {
           href={LINKS.maps}
           target="_blank"
           rel="noopener noreferrer"
-          className="group relative flex items-end justify-between overflow-hidden rounded-[22px] bg-lime p-5 text-ink sm:p-6 lg:col-start-6 lg:row-start-3"
+          className="group relative flex items-end justify-between overflow-hidden rounded-[22px] bg-gold p-5 text-ink sm:p-6 lg:col-start-6 lg:row-start-3"
         >
           <p className="display text-4xl leading-[0.85]">
             710
             <br />
             Canal St
           </p>
-          <span className="grid size-9 place-items-center rounded-full bg-ink text-lime transition-transform duration-500 group-hover:rotate-45">
+          <span className="grid size-9 place-items-center rounded-full bg-ink text-gold transition-transform duration-500 group-hover:rotate-45">
             <ArrowUpRight className="size-4" />
           </span>
           <span className="sr-only">Directions (opens in a new tab)</span>

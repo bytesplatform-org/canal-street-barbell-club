@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 function Bar() {
   const plate = (label: string, big: boolean) => (
     <span
-      className={`display grid shrink-0 place-items-center rounded-[14px] bg-lime text-ink ${big ? "h-[clamp(9rem,22vw,17rem)] w-[clamp(3.2rem,7vw,5.5rem)] text-[clamp(2.6rem,5vw,4.4rem)]" : "h-[clamp(6.5rem,16vw,12rem)] w-[clamp(2.4rem,5vw,4rem)] text-[clamp(2rem,3.6vw,3.2rem)]"}`}
+      className={`display grid shrink-0 place-items-center rounded-[14px] bg-gold text-ink ${big ? "h-[clamp(9rem,22vw,17rem)] w-[clamp(3.2rem,7vw,5.5rem)] text-[clamp(2.6rem,5vw,4.4rem)]" : "h-[clamp(6.5rem,16vw,12rem)] w-[clamp(2.4rem,5vw,4rem)] text-[clamp(2rem,3.6vw,3.2rem)]"}`}
     >
       {label}
     </span>
@@ -42,7 +42,7 @@ export default function NotFound() {
             <h1 className="display text-[clamp(4.5rem,13vw,13rem)]">
               <span className="line-mask block">
                 <span data-hero-line className="block">
-                  Wrong <span className="text-lime">rack.</span>
+                  Wrong <span className="text-gold">rack.</span>
                 </span>
               </span>
             </h1>

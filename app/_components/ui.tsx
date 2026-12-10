@@ -22,15 +22,15 @@ export const ArrowLeft = ({ className = "size-4" }: IconProps) => (
 );
 
 const variants = {
-  lime: "bg-lime text-ink",
+  gold: "bg-gold text-ink",
   dark: "bg-ink text-bone",
   light: "bg-chalk text-ink",
   glass: "bg-white/10 text-bone backdrop-blur-md ring-1 ring-white/15",
 } as const;
 
 const dots = {
-  lime: "bg-ink text-lime",
-  dark: "bg-lime text-ink",
+  gold: "bg-ink text-gold",
+  dark: "bg-gold text-ink",
   light: "bg-ink text-chalk",
   glass: "bg-bone text-ink",
 } as const;
@@ -42,7 +42,7 @@ const dots = {
 export function CTA({
   href,
   children,
-  variant = "lime",
+  variant = "gold",
   external,
   className = "",
   icon = true,
@@ -94,7 +94,7 @@ export function Chip({ children, className = "" }: { children: ReactNode; classN
 export function Eyebrow({ children, className = "" }: { children: ReactNode; className?: string }) {
   return (
     <p className={`flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.18em] ${className}`}>
-      <span className="rounded-full inline-block size-2.5 bg-lime" aria-hidden />
+      <span className="rounded-full inline-block size-2.5 bg-gold" aria-hidden />
       {children}
     </p>
   );
@@ -109,7 +109,7 @@ export function Lines({
   accent = [],
   as: Tag = "h2",
   hero = false,
-  accentClass = "text-lime",
+  accentClass = "text-gold",
   className = "",
   id,
 }: {

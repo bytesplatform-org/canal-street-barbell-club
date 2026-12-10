@@ -1,4 +1,4 @@
-/** A lime band of words running sideways forever; CSS only. */
+/** A gold band of words running sideways forever; CSS only. */
 export function Marquee({ words, className = "" }: { words: string[]; className?: string }) {
   const run = (hidden: boolean) => (
     <div className="flex shrink-0 items-center gap-10 pr-10" aria-hidden={hidden || undefined}>
@@ -11,7 +11,7 @@ export function Marquee({ words, className = "" }: { words: string[]; className?
     </div>
   );
   return (
-    <div className={`overflow-hidden bg-lime py-5 text-ink ${className}`}>
+    <div className={`overflow-hidden bg-gold py-5 text-ink ${className}`}>
       <div className="flex w-max animate-[marquee-x_28s_linear_infinite]">
         {run(false)}
         {run(true)}

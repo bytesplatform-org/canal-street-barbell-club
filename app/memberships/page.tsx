@@ -88,11 +88,11 @@ export default function MembershipsPage() {
           {SIDE.map((s) => (
             <article
               key={s.k}
-              className={`flex flex-col rounded-[28px] p-7 sm:p-9 ${s.best ? "bg-lime text-ink" : "bg-ash/80 ring-1 ring-white/10"}`}
+              className={`flex flex-col rounded-[28px] p-7 sm:p-9 ${s.best ? "bg-gold text-ink" : "bg-ash/80 ring-1 ring-white/10"}`}
             >
               <div className="flex items-center justify-between">
                 <p className={`font-mono text-xs tracking-[0.18em] uppercase ${s.best ? "text-ink/60" : "text-bone/50"}`}>{s.k}</p>
-                {s.best && <span className="rounded-full bg-ink px-3 py-1 font-mono text-[10px] tracking-[0.18em] text-lime uppercase">Most popular</span>}
+                {s.best && <span className="rounded-full bg-ink px-3 py-1 font-mono text-[10px] tracking-[0.18em] text-gold uppercase">Most popular</span>}
               </div>
               <h2 className="display mt-4 text-5xl">{s.title}</h2>
               <p className="mt-8 flex items-end gap-2">
@@ -110,13 +110,13 @@ export default function MembershipsPage() {
               <ul className="mt-7 space-y-2.5 text-[15px]">
                 {s.points.map((pt) => (
                   <li key={pt} className="flex items-center gap-3">
-                    <span className={`size-2.5 shrink-0 rounded-full ${s.best ? "bg-ink" : "bg-lime"}`} aria-hidden />
+                    <span className={`size-2.5 shrink-0 rounded-full ${s.best ? "bg-ink" : "bg-gold"}`} aria-hidden />
                     {pt}
                   </li>
                 ))}
               </ul>
               <div className="mt-auto flex flex-wrap gap-3 pt-10">
-                <CTA href={LINKS.join} external variant={s.best ? "dark" : "lime"}>
+                <CTA href={LINKS.join} external variant={s.best ? "dark" : "gold"}>
                   Sign up now
                 </CTA>
                 <Link
@@ -175,7 +175,7 @@ export default function MembershipsPage() {
             <div>
               <Eyebrow className="text-bone/60">Discounted monthly</Eyebrow>
               <p className="display mt-5 text-[clamp(2.6rem,5vw,4.5rem)]">
-                Served, studying or <span className="text-lime">65+?</span>
+                Served, studying or <span className="text-gold">65+?</span>
               </p>
               <ul className="mt-6 flex flex-wrap gap-2">
                 {DISCOUNT.who.map((w) => (
@@ -188,7 +188,7 @@ export default function MembershipsPage() {
             </div>
             <div className="flex flex-col items-start gap-6 lg:items-end">
               <p className="flex items-end gap-2">
-                <Price value={DISCOUNT.price} className="text-[6rem] text-lime" />
+                <Price value={DISCOUNT.price} className="text-[6rem] text-gold" />
                 <span className="pb-3 text-sm text-bone/50">/mo</span>
               </p>
               <CTA href={LINKS.join} external>
@@ -214,7 +214,7 @@ export default function MembershipsPage() {
                     Plan
                   </th>
                   {COLS.map((c, i) => (
-                    <th key={c} scope="col" className={`p-5 text-base font-semibold ${i === 0 ? "text-lime" : ""}`}>
+                    <th key={c} scope="col" className={`p-5 text-base font-semibold ${i === 0 ? "text-gold" : ""}`}>
                       {c}
                     </th>
                   ))}
@@ -227,9 +227,9 @@ export default function MembershipsPage() {
                       {r.row}
                     </th>
                     {r.cells.map((c, i) => (
-                      <td key={i} className={`p-5 ${i === 0 ? "bg-lime/[0.06]" : ""}`}>
+                      <td key={i} className={`p-5 ${i === 0 ? "bg-gold/[0.06]" : ""}`}>
                         {c === YES ? (
-                          <span className="grid size-7 place-items-center rounded-full bg-lime text-sm font-bold text-ink">
+                          <span className="grid size-7 place-items-center rounded-full bg-gold text-sm font-bold text-ink">
                             <span aria-hidden>✓</span>
                             <span className="sr-only">Included</span>
                           </span>

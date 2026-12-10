@@ -36,7 +36,7 @@ function buildGrid(w: number, h: number): Hex[] {
 
 /**
  * Opening curtain: a wall of black hex tiles, the club mark, and the year
- * counting up from 1993 on a lime bar. The tiles then shrink and spin away
+ * counting up from 1993 on a gold bar. The tiles then shrink and spin away
  * from the middle, revealing the site underneath.
  */
 export function Loader() {
@@ -117,22 +117,22 @@ export function Loader() {
       {grid && (
         <svg className="absolute inset-0 size-full" viewBox={`0 0 ${grid.w} ${grid.h}`} aria-hidden>
           {grid.hexes.map((hx, i) => (
-            <polygon key={i} data-hex points={hexPoints(R * 1.03)} transform={`translate(${hx.x} ${hx.y})`} fill="#0e0e0e" />
+            <polygon key={i} data-hex points={hexPoints(R * 1.03)} transform={`translate(${hx.x} ${hx.y})`} fill="#0b0b0b" />
           ))}
         </svg>
       )}
       <div data-center className="absolute inset-0 grid place-items-center">
         <div className="flex flex-col items-center">
-          <Image data-mark src="/brand/logo-white.png" alt="" width={900} height={825} preload className="mark-in h-auto w-[min(46vw,240px)]" />
+          <Image data-mark src="/brand/logo-color.png" alt="" width={900} height={825} preload className="mark-in h-auto w-[min(46vw,240px)]" />
           <div className="mt-8 w-[min(60vw,280px)]">
             <div data-meta className="flex justify-between overflow-hidden font-mono text-[11px] uppercase tracking-[0.2em] text-bone/60">
               <span>Est.</span>
-              <span data-year className="tabular-nums text-lime">
+              <span data-year className="tabular-nums text-gold">
                 {CLUB.founded}
               </span>
             </div>
             <div className="mt-3 h-px bg-bone/15">
-              <div data-bar className="h-full origin-left bg-lime" />
+              <div data-bar className="h-full origin-left bg-gold" />
             </div>
           </div>
         </div>

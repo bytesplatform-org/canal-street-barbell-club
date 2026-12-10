@@ -74,10 +74,10 @@ export function Ribbons() {
           <path id="ribbon-a" data-curve d="M -200 120 C 300 120, 1140 120, 1640 120" />
           <path id="ribbon-b" data-curve d="M -200 200 C 300 200, 1140 200, 1640 200" />
         </defs>
-        <text className="display" fontSize="112" fill="#d4ff3f">
+        <text className="display" fontSize="112" fill="#a9793e">
           <textPath href="#ribbon-a">{TEXT}</textPath>
         </text>
-        <text className="display" fontSize="112" fill="none" stroke="#f4f4f2" strokeWidth="1.4" strokeOpacity="0.55">
+        <text className="display" fontSize="112" fill="none" stroke="#e4d8bd" strokeWidth="1.4" strokeOpacity="0.55">
           <textPath href="#ribbon-b">{TEXT}</textPath>
         </text>
       </svg>
