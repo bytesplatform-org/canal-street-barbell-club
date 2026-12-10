@@ -11,7 +11,7 @@ const DETAILS = [
   { h: "Address", body: `${CLUB.street}\n${CLUB.city}` },
   { h: "Hours", body: "Open 24/7\nEvery day of the year" },
   { h: "Phone", body: CLUB.phone, href: LINKS.phone },
-  { h: "Since", body: `${CLUB.founded}\nOn Canal Street` },
+  { h: "Est.", body: `${CLUB.founded}\nReborn in ${CLUB.reopened}` },
 ];
 
 /**

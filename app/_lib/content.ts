@@ -17,7 +17,7 @@ export type Plan = {
   best?: boolean;
 };
 
-export const GYM_INCLUDES = ["24/7 gym floor", "Sauna", "Showers and bathrooms"] as const;
+export const GYM_INCLUDES = ["24/7 gym floor", "24/7 sauna", "Showers and bathrooms"] as const;
 
 export const GYM_MONTHLY: Plan[] = [
   {
@@ -104,20 +104,6 @@ export const SAUNA_PLANS: Plan[] = [
   },
 ];
 
-/**
- * Tanning details the club hasn't published yet. Fill these in and the
- * tanning and memberships pages show them in place of the "call us" card.
- */
-export const TANNING: {
-  packages: Plan[];
-  bed: string | null;
-  sessionLength: string | null;
-} = {
-  packages: [],
-  bed: null,
-  sessionLength: null,
-};
-
 export type QA = { q: string; a: string };
 
 export const FAQ_GROUPS: { title: string; items: QA[] }[] = [
@@ -139,7 +125,7 @@ export const FAQ_GROUPS: { title: string; items: QA[] }[] = [
       },
       {
         q: "Does a gym membership include the sauna?",
-        a: "Yes. Every gym membership and pass includes the sauna and the showers and bathrooms.",
+        a: "Yes. Every gym membership includes 24/7 sauna access, plus the showers and bathrooms. Day passes and 10 visit packs include the sauna too.",
       },
       {
         q: "How do I sign up?",
@@ -166,15 +152,19 @@ export const FAQ_GROUPS: { title: string; items: QA[] }[] = [
     ],
   },
   {
-    title: "Sauna and tanning",
+    title: "Sauna and services",
     items: [
       {
         q: "Can I use the sauna without a gym membership?",
         a: `Yes. Sauna-only plans start at $${SAUNA_PLANS[0].price} for a 5 session pack (visits expire 8 weeks after purchase), or $${SAUNA_PLANS[1].price} a month for unlimited sessions. Neither has a signup fee.`,
       },
       {
+        q: "Do you offer personal training?",
+        a: `Yes. Personal training sessions are available at the club. Call ${CLUB.phone} to ask about times and prices.`,
+      },
+      {
         q: "Do you have tanning?",
-        a: `Yes, there's a tanning bed on site. Call the club on ${CLUB.phone} for current tanning packages and prices.`,
+        a: "Not yet. Tanning is coming soon. Follow the club on Facebook to hear when it opens.",
       },
     ],
   },
@@ -183,7 +173,7 @@ export const FAQ_GROUPS: { title: string; items: QA[] }[] = [
     items: [
       {
         q: "Where are you?",
-        a: `${CLUB.street}, ${CLUB.city}. The club has been on Canal Street since ${CLUB.founded}.`,
+        a: `${CLUB.street}, ${CLUB.city}. The club first opened on Canal Street in ${CLUB.founded} and reopened in ${CLUB.reopened} with a fresh look.`,
       },
       {
         q: "Where can I buy club merch?",

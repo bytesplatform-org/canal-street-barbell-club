@@ -139,7 +139,7 @@ export default function SaunaPage() {
                 <Price value={GYM_MONTHLY[0].price} className="text-7xl" />
                 <span className="ml-2 text-ink/50">/mo</span>
               </p>
-              <p className="mt-5 text-ink/65">Every gym membership includes the sauna, plus the whole floor and the showers.</p>
+              <p className="mt-5 text-ink/65">Every gym membership includes the sauna 24/7, plus the whole floor and the showers.</p>
               <div className="mt-6">
                 <CTA href="/memberships" variant="dark">
                   Gym memberships

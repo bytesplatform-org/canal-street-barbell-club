@@ -26,7 +26,7 @@ const SECTIONS: LegalSection[] = [
     body: (
       <>
         <p>
-          Memberships, passes, sauna and tanning plans and merch are bought through our member portal, run by GymMaster. When you sign up, you agree to the membership agreement and terms
+          Memberships, passes, sauna plans and merch are bought through our member portal, run by GymMaster. When you sign up, you agree to the membership agreement and terms
           shown in the portal. Those terms, not this page, govern your membership, billing, minimum terms, renewals and cancellations.
         </p>
         <p>If anything on this website conflicts with your membership agreement, the membership agreement wins.</p>
@@ -48,8 +48,8 @@ const SECTIONS: LegalSection[] = [
     h: "Using the club",
     body: (
       <p>
-        Members and guests must follow the <a href="/rules">gym rules</a>. Exercise, sauna and tanning all carry some risk. Check with your doctor before starting a new training program
-        or using the sauna or tanning bed if you have any health concerns.
+        Members and guests must follow the <a href="/rules">gym rules</a>. Exercise, personal training and the sauna all carry some risk. Check with your doctor before starting a new training program
+        or using the sauna if you have any health concerns.
       </p>
     ),
   },

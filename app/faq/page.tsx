@@ -9,7 +9,7 @@ import { CLUB, LINKS } from "../_lib/site";
 
 export const metadata: Metadata = {
   title: "FAQ | Canal Street Barbell Club, Nelsonville OH",
-  description: "Prices, contracts, discounts, 24/7 access, guests, sauna and tanning: answers to the questions people ask before joining Canal Street Barbell Club.",
+  description: "Prices, contracts, discounts, 24/7 access, guests, the sauna and personal training: answers to the questions people ask before joining Canal Street Barbell Club.",
 };
 
 const slug = (s: string) => s.toLowerCase().replace(/[^a-z]+/g, "-");
@@ -34,7 +34,7 @@ export default function FaqPage() {
         lines={["Good", "questions."]}
         intro={
           <p>
-            Prices, contracts, access, guests, sauna and tanning. <strong>Anything we missed?</strong> Call the club and ask.
+            Prices, contracts, access, guests, the sauna and personal training. <strong>Anything we missed?</strong> Call the club and ask.
           </p>
         }
         actions={

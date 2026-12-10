@@ -7,14 +7,14 @@ import { CTA, Eyebrow, Lines } from "../_components/ui";
 import { CLUB, LINKS, PHOTOS } from "../_lib/site";
 
 export const metadata: Metadata = {
-  title: "Our Story | Canal Street Barbell Club, Nelsonville OH since 1993",
-  description: `Canal Street Barbell Club has been Nelsonville's barbell gym since ${CLUB.founded}. Our story, from Canal Street to a 24/7 club with a sauna and tanning.`,
+  title: "Our Story | Canal Street Barbell Club, Nelsonville OH, Est. 1993",
+  description: `Canal Street Barbell Club first opened in Nelsonville in ${CLUB.founded} and reopened in ${CLUB.reopened} with a fresh look. Old school reputation with a reborn design: a 24/7 gym with a sauna and personal training.`,
 };
 
 /*
  * The founder chapter and archive photos are waiting on the owner.
- * Add a chapter to CHAPTERS (between 1993 and Today) once we have names and
- * dates, and drop scanned photos into public/images/archive/.
+ * Add a chapter to CHAPTERS (between 1993 and the reopening) once we have
+ * names and dates, and drop scanned photos into public/images/archive/.
  */
 const CHAPTERS = [
   {
@@ -23,14 +23,14 @@ const CHAPTERS = [
     body: `Canal Street Barbell Club opens in Nelsonville, Ohio: a place to lift, built around the barbell.`,
   },
   {
-    year: "30+ years",
-    title: "Same street. Same iron.",
-    body: "More than three decades of early mornings, late shifts and new personal records, all on Canal Street.",
+    year: "The quiet years",
+    title: "The doors close.",
+    body: "The club shut its doors for a while, but Nelsonville never forgot the barbell club on Canal Street.",
   },
   {
-    year: "Today",
-    title: "Open every hour of every day.",
-    body: "Power racks and rows of machines, a sauna, a tanning bed, showers and club merch, open 24/7 at 710 Canal St.",
+    year: String(CLUB.reopened),
+    title: "Reborn on Canal Street.",
+    body: "More than 30 years after it first opened, the club is back with a fresh look and a new brand: racks, machines, a 24/7 sauna, personal training and club merch, open around the clock at 710 Canal St.",
   },
   {
     year: "Next",
@@ -42,7 +42,7 @@ const CHAPTERS = [
 const VALUES = [
   { n: "01", t: "Iron first", d: "Racks, bars, plates and machines that do the job. No gimmicks." },
   { n: "02", t: "Any hour", d: "Open 24/7, because nobody's schedule is nine to five anymore." },
-  { n: "03", t: "Nelsonville's own", d: `A local club on Canal Street since ${CLUB.founded}, not a chain.` },
+  { n: "03", t: "Nelsonville's own", d: `A local club, first opened on Canal Street in ${CLUB.founded}. Not a chain.` },
 ];
 
 export default function AboutPage() {
@@ -50,11 +50,14 @@ export default function AboutPage() {
     <PageShell>
       <PageHero
         crumb="Our story"
-        lines={["Since", `${CLUB.founded}.`]}
+        lines={["Est.", `${CLUB.founded}.`]}
         intro={
-          <p>
-            Long before 24/7 gyms were everywhere, Nelsonville had a barbell club on Canal Street. <strong>More than 30 years later it&apos;s still here</strong>, and it never closes.
-          </p>
+          <>
+            <p className="display text-[clamp(1.6rem,2.4vw,2.2rem)] leading-[0.95] text-bone">Old school reputation with a reborn design.</p>
+            <p className="mt-5">
+              Long before 24/7 gyms were everywhere, Nelsonville had a barbell club on Canal Street. <strong>Reborn more than 30 years later</strong>, it&apos;s back with a fresh look and a new brand for {CLUB.reopened}.
+            </p>
+          </>
         }
         actions={
           <CTA href={LINKS.join} external>
@@ -69,7 +72,7 @@ export default function AboutPage() {
         <dl data-stagger className="mx-auto grid max-w-[1500px] grid-cols-2 gap-px overflow-hidden rounded-[28px] bg-white/10 lg:grid-cols-4">
           {[
             { k: "Founded", v: <span data-count={CLUB.founded}>{CLUB.founded}</span> },
-            { k: "Years on Canal St", v: "30+" },
+            { k: "Reborn", v: <span data-count={CLUB.reopened}>{CLUB.reopened}</span> },
             { k: "Open", v: "24/7" },
             { k: "Address", v: "710" },
           ].map((s) => (
@@ -81,7 +84,7 @@ export default function AboutPage() {
         </dl>
       </section>
 
-      <Marquee words={["Est. 1993", "Canal Street", "Nelsonville, Ohio", "Open 24/7"]} />
+      <Marquee words={["Est. 1993", "Reborn 2026", "Canal Street", "Nelsonville, Ohio", "Open 24/7"]} />
 
       {/* timeline */}
       <section className="bg-chalk px-5 py-28 text-ink sm:px-10 lg:px-14 lg:py-36" aria-labelledby="story-title">
@@ -90,7 +93,7 @@ export default function AboutPage() {
             <Eyebrow className="text-ink/60">The story so far</Eyebrow>
             <Lines id="story-title" lines={["Built on", "Canal Street."]} accent={[]} className="mt-6 text-[clamp(3.4rem,7vw,7rem)]" />
             <p data-up className="mt-6 max-w-sm text-lg text-ink/65">
-              The club has changed with the times, adding round-the-clock access, a sauna and tanning. The address and the barbell haven&apos;t changed.
+              The club first opened in {CLUB.founded}, closed for a while, and is back for {CLUB.reopened} with round-the-clock access, a 24/7 sauna and personal training. The address and the barbell haven&apos;t changed.
             </p>
           </div>
 
@@ -117,7 +120,7 @@ export default function AboutPage() {
       <section className="relative z-10 -mt-10 rounded-t-[40px] bg-ink px-5 pt-28 pb-28 sm:px-10 lg:px-14 lg:pt-36" aria-labelledby="values-title">
         <div className="mx-auto max-w-[1500px]">
           <Eyebrow className="text-bone/70">What hasn&apos;t changed</Eyebrow>
-          <Lines id="values-title" lines={["Three things,", "since day one."]} className="mt-6 text-[clamp(3.4rem,8vw,8rem)]" />
+          <Lines id="values-title" lines={["Three things", "that came back."]} className="mt-6 text-[clamp(3.4rem,8vw,8rem)]" />
           <ul data-stagger="tilt" className="mt-16 grid gap-4 md:grid-cols-3">
             {VALUES.map((v) => (
               <li key={v.n} className="flex min-h-[300px] flex-col justify-between rounded-[26px] bg-ash/80 p-8 ring-1 ring-white/10">

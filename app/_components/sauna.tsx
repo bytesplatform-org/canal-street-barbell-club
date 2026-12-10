@@ -137,7 +137,7 @@ export function Sauna() {
               <p className="font-mono text-xs uppercase tracking-[0.18em] text-ink/50">Full club</p>
               <h3 className="mt-2 text-2xl font-semibold tracking-tight">Gym membership</h3>
               <p className="mt-6 max-w-[26ch] text-[15px] text-ink/70">
-                {`Racks, machines and round-the-clock access to the whole floor, with the sauna and showers included. From $${GYM_MONTHLY[0].price} a month, no signup fee.`}
+                {`Racks, machines and round-the-clock access to the whole floor, with 24/7 sauna and showers included. From $${GYM_MONTHLY[0].price} a month, no signup fee.`}
               </p>
             </div>
             <div className="mt-10 flex items-end justify-between">

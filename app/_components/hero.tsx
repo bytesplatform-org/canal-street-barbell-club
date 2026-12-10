@@ -12,7 +12,7 @@ import { ArrowLeft, ArrowRight, ArrowUpRight, CTA } from "./ui";
 const NOTES = [
   "Your key works at 3 AM. So does the squat rack. Train on your own clock.",
   "Sauna after leg day. Your muscles will thank you for the heat.",
-  "Tanning bed on site, so there's no second stop on the way home.",
+  "Personal training at the club. Call to book a session with a coach.",
 ];
 
 export function Hero() {
@@ -148,12 +148,12 @@ export function Hero() {
                 ))}
               </div>
               <div>
-                <p className="text-2xl leading-none font-semibold tracking-tight">Since {CLUB.founded}</p>
-                <p className="mt-1 text-xs text-ink/55">on Canal Street, Nelsonville</p>
+                <p className="text-2xl leading-none font-semibold tracking-tight">Est. {CLUB.founded}</p>
+                <p className="mt-1 text-xs text-ink/55">Reborn on Canal Street in {CLUB.reopened}</p>
               </div>
             </div>
             <p className="mt-4 text-[13px] leading-snug text-ink/65">
-              Three decades of Nelsonville lifters have trained under this roof. Racks, plates, a sauna and a key that works around the clock.
+              Old school reputation with a reborn design. Racks, plates, a 24/7 sauna and a key that works around the clock.
             </p>
           </div>
 

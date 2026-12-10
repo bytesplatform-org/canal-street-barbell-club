@@ -7,7 +7,7 @@ import { CLUB, LINKS } from "../_lib/site";
 
 export const metadata: Metadata = {
   title: "Gym Rules and Member Policies | Canal Street Barbell Club",
-  description: "House rules for a 24/7 club: no tailgating, re-rack your weights, guests and minors, sauna and tanning, and what to do in an emergency after hours.",
+  description: "House rules for a 24/7 club: no tailgating, re-rack your weights, guests and minors, the sauna, and what to do in an emergency after hours.",
 };
 
 /*
@@ -39,12 +39,12 @@ const GROUPS = [
   },
   {
     id: "sauna",
-    title: "Sauna and tanning",
+    title: "Sauna",
     rules: [
       { t: "Towel down.", d: "Sit or lie on a towel in the sauna, and rinse off before you go in." },
       { t: "Know your limit.", d: "Keep sauna sessions to around 15–20 minutes and leave if you feel unwell." },
-      { t: "Goggles in the bed.", d: "Wear UV eye protection for every tanning session, and wipe the bed down afterwards." },
-      { t: "No glass or alcohol.", d: "Not in the sauna, not in the tanning room, not anywhere in the club." },
+      { t: "Leave it clean.", d: "Take your towel and water bottle with you, and leave the bench dry for the next person." },
+      { t: "No glass or alcohol.", d: "Not in the sauna, not in the showers, not anywhere in the club." },
     ],
   },
   {

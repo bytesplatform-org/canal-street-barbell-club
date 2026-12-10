@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useRef, type ReactNode } from "react";
 import { SAUNA_PLANS } from "../_lib/content";
 import { CLUB, LINKS, PHOTOS } from "../_lib/site";
@@ -64,6 +65,13 @@ function Tile({ className = "", children, href }: { className?: string; children
       aria-hidden
     />
   );
+  if (href?.startsWith("/"))
+    return (
+      <Link data-tile href={href} className={cls}>
+        {spot}
+        {children}
+      </Link>
+    );
   if (href)
     return (
       <a data-tile href={href} target="_blank" rel="noopener noreferrer" className={cls}>
@@ -143,7 +151,7 @@ export function Bento() {
           </h2>
         </div>
         <p className="max-w-sm text-ink/60">
-          A full gym floor, a sauna and a tanning bed under one roof on Canal Street, with simple monthly memberships.
+          A full gym floor, a 24/7 sauna and personal training under one roof on Canal Street, with simple monthly memberships. Tanning is coming soon.
         </p>
       </div>
 
@@ -200,11 +208,11 @@ export function Bento() {
           {icons.steam}
           <p className="text-xl font-medium">Sauna</p>
         </Tile>
-        <Tile className="flex items-center justify-center text-center lg:col-start-6">
+        <Tile href="/contact" className="flex items-center justify-center text-center lg:col-start-6">
           <p className="text-xl leading-tight font-medium">
-            Tanning
+            Personal
             <br />
-            bed
+            training
           </p>
         </Tile>
         <Tile href={LINKS.shop} className="flex items-start gap-5 lg:col-span-2 lg:col-start-5 lg:row-start-2">

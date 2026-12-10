@@ -121,12 +121,12 @@ export function Club() {
           <Chip className="self-start text-ink">The club</Chip>
           <div>
             <p data-statement className="text-[clamp(1.75rem,3.2vw,3rem)] leading-[1.08] font-semibold tracking-tight text-balance">
-              Welcome to Canal Street Barbell Club, where Nelsonville has trained since 1993, now open{" "}
+              Welcome to Canal Street Barbell Club. First opened in 1993, reborn in 2026 and now open{" "}
               <span className="relative isolate inline-block whitespace-nowrap">
                 <span data-mark className="absolute inset-x-[-0.12em] inset-y-[0.08em] -z-10 origin-left rounded-md bg-gold" aria-hidden />
                 <span className="relative">24 hours a day</span>
               </span>{" "}
-              with a sauna, tanning and real iron.
+              with a 24/7 sauna, personal training and real iron.
             </p>
             <div className="mt-9 flex flex-wrap gap-3">
               <CTA href={LINKS.join} external>

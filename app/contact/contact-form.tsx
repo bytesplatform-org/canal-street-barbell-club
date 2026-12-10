@@ -4,7 +4,7 @@ import { useActionState } from "react";
 import { sendMessage, type ContactState } from "./actions";
 import { ArrowUpRight } from "../_components/ui";
 
-const TOPICS = ["Membership", "Sauna", "Tanning", "Merch", "Something else"];
+const TOPICS = ["Membership", "Sauna", "Personal training", "Merch", "Something else"];
 const initial: ContactState = { status: "idle" };
 
 const field =

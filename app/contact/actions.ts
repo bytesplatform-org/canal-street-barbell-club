@@ -7,7 +7,7 @@ export type ContactState = {
   values?: { name: string; reply: string; topic: string; message: string };
 };
 
-const TOPICS = ["Membership", "Sauna", "Tanning", "Merch", "Something else"];
+const TOPICS = ["Membership", "Sauna", "Personal training", "Merch", "Something else"];
 
 /**
  * Delivers a message from the contact page.

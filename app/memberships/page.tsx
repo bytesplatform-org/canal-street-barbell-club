@@ -5,12 +5,12 @@ import { PageHero } from "../_components/page/hero";
 import { PlanCard } from "../_components/page/plan-card";
 import { PageShell } from "../_components/page/shell";
 import { ArrowUpRight, CTA, Eyebrow, Lines, Price } from "../_components/ui";
-import { DISCOUNT, FAQ_GROUPS, GYM_INCLUDES, GYM_MONTHLY, GYM_PAID_IN_FULL, GYM_PASSES, SAUNA_PLANS, TANNING } from "../_lib/content";
+import { DISCOUNT, FAQ_GROUPS, GYM_INCLUDES, GYM_MONTHLY, GYM_PAID_IN_FULL, GYM_PASSES, SAUNA_PLANS } from "../_lib/content";
 import { CLUB, LINKS } from "../_lib/site";
 
 export const metadata: Metadata = {
   title: "Memberships and Prices | Canal Street Barbell Club, Nelsonville OH",
-  description: `24/7 gym memberships in Nelsonville from $${GYM_MONTHLY[0].price}/month with the sauna included, no signup fee. Day passes $${GYM_PASSES[0].price}, sauna-only plans from $${SAUNA_PLANS[0].price}.`,
+  description: `24/7 gym memberships in Nelsonville from $${GYM_MONTHLY[0].price}/month with 24/7 sauna included, no signup fee. Day passes $${GYM_PASSES[0].price}, sauna-only plans from $${SAUNA_PLANS[0].price}.`,
 };
 
 const SIDE = [
@@ -20,7 +20,7 @@ const SIDE = [
     from: GYM_MONTHLY[0].price,
     unit: "/mo",
     lead: "From",
-    body: "The whole floor, any hour, with the sauna and showers included.",
+    body: "The whole floor and the sauna, any hour, with showers included.",
     points: [...GYM_INCLUDES, "Day passes and 10 visit packs too"],
     href: "#gym",
     cta: "See gym plans",
@@ -38,15 +38,17 @@ const SIDE = [
     cta: "See sauna plans",
   },
   {
-    k: "Tanning",
-    title: "Tanning",
-    from: TANNING.packages[0]?.price ?? null,
+    k: "Service",
+    title: "Personal training",
+    from: null,
     unit: "",
-    lead: "From",
-    body: "A tanning bed on site at the club.",
-    points: TANNING.packages.length ? TANNING.packages.map((p) => `${p.name} $${p.price}`) : ["Packages and prices by phone", `Call ${CLUB.phone}`, "Eye protection required"],
-    href: "/tanning",
-    cta: "About tanning",
+    lead: "",
+    priceLabel: "Call to book",
+    body: "One-on-one training at the club.",
+    points: ["Sessions at 710 Canal St", "Ask about times and prices", `Call ${CLUB.phone}`],
+    href: "/contact",
+    cta: "Ask about training",
+    primary: { label: `Call ${CLUB.phone}`, href: LINKS.phone },
   },
 ];
 
@@ -69,7 +71,7 @@ export default function MembershipsPage() {
         lines={["Pick your", "plan."]}
         intro={
           <p>
-            Every price, right here. <strong>No signup fee on any plan</strong>, and every gym membership includes the sauna and showers. Sign up online in a few minutes.
+            Every price, right here. <strong>No signup fee on any plan</strong>, and every gym membership includes 24/7 sauna access and showers. Sign up online in a few minutes.
           </p>
         }
         actions={
@@ -83,7 +85,7 @@ export default function MembershipsPage() {
           </>
         }
       >
-        {/* gym, sauna and tanning side by side */}
+        {/* gym, sauna and personal training side by side */}
         <div data-stagger="tilt" className="mt-20 grid gap-4 lg:mt-28 lg:grid-cols-3">
           {SIDE.map((s) => (
             <article
@@ -103,7 +105,7 @@ export default function MembershipsPage() {
                     <span className={`pb-2 text-sm ${s.best ? "text-ink/60" : "text-bone/50"}`}>{s.unit}</span>
                   </>
                 ) : (
-                  <span className="display text-[3.4rem] leading-[0.9]">Call for prices</span>
+                  <span className="display text-[3.4rem] leading-[0.9]">{"priceLabel" in s ? s.priceLabel : "Call for prices"}</span>
                 )}
               </p>
               <p className={`mt-4 ${s.best ? "text-ink/70" : "text-bone/65"}`}>{s.body}</p>
@@ -116,9 +118,15 @@ export default function MembershipsPage() {
                 ))}
               </ul>
               <div className="mt-auto flex flex-wrap gap-3 pt-10">
-                <CTA href={LINKS.join} external variant={s.best ? "dark" : "gold"}>
-                  Sign up now
-                </CTA>
+                {"primary" in s && s.primary ? (
+                  <CTA href={s.primary.href} icon={false}>
+                    {s.primary.label}
+                  </CTA>
+                ) : (
+                  <CTA href={LINKS.join} external variant={s.best ? "dark" : "gold"}>
+                    Sign up now
+                  </CTA>
+                )}
                 <Link
                   href={s.href}
                   className={`group inline-flex items-center gap-2 px-3 text-sm font-medium ${s.best ? "text-ink" : "text-bone/80 hover:text-bone"}`}

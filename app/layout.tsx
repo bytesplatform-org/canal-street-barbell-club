@@ -12,7 +12,7 @@ const shoulders = Big_Shoulders({ variable: "--font-shoulders", subsets: ["latin
 export const metadata: Metadata = {
   title: "Canal Street Barbell Club | 24/7 Gym in Nelsonville, OH",
   description:
-    "Nelsonville's barbell club since 1993. A 24/7 gym at 710 Canal St with monthly memberships, a sauna, tanning and club merch.",
+    "Nelsonville's barbell club, est. 1993 and reborn in 2026. A 24/7 gym at 710 Canal St with monthly memberships, a 24/7 sauna, personal training and club merch.",
 };
 
 export const viewport: Viewport = {

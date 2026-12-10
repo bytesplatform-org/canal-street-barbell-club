@@ -76,6 +76,9 @@ export function Nav() {
                   <span className="roll">
                     <span data-text={item.label}>{item.label}</span>
                   </span>
+                  {"soon" in item && (
+                    <span className="ml-1.5 rounded-full bg-gold/15 px-1.5 py-0.5 align-middle font-mono text-[9px] tracking-[0.14em] text-gold uppercase">Soon</span>
+                  )}
                 </Link>
               </li>
             ))}
@@ -130,6 +133,7 @@ export function Nav() {
                 style={{ transitionDelay: open ? `${150 + i * 60}ms` : "0ms" }}
               >
                 {item.label}
+                {"soon" in item && <span className="ml-3 align-middle font-mono text-sm tracking-[0.14em] text-gold uppercase">Soon</span>}
               </Link>
             </li>
           ))}

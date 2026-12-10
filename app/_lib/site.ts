@@ -11,6 +11,7 @@ export const LINKS = {
 export const CLUB = {
   name: "Canal Street Barbell Club",
   founded: 1993,
+  reopened: 2026,
   street: "710 Canal St",
   city: "Nelsonville, OH 45764",
   phone: "740-818-9907",
@@ -32,7 +33,7 @@ export const NAV = [
   { label: "About", href: "/about" },
   { label: "Memberships", href: "/memberships" },
   { label: "Sauna", href: "/sauna" },
-  { label: "Tanning", href: "/tanning" },
+  { label: "Tanning", href: "/tanning", soon: true },
   { label: "Gallery", href: "/gallery" },
   { label: "Contact", href: "/contact" },
 ] as const;

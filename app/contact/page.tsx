@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 };
 
 const WAYS = [
-  { h: "Call", body: CLUB.phone, href: LINKS.phone, note: "Fastest for questions about memberships, sauna or tanning." },
+  { h: "Call", body: CLUB.phone, href: LINKS.phone, note: "Fastest for questions about memberships, the sauna or personal training." },
   { h: "Visit", body: `${CLUB.street}\n${CLUB.city}`, href: LINKS.maps, external: true, note: "Open 24 hours, every day of the year." },
   { h: "Follow", body: "Facebook", href: LINKS.facebook, external: true, note: "Follow the club on Facebook." },
 ];
@@ -25,7 +25,7 @@ export default function ContactPage() {
         lines={["Get in", "touch."]}
         intro={
           <p>
-            Questions about a membership, the sauna or tanning? <strong>Call the club</strong>, stop by any hour, or send a message below.
+            Questions about a membership, the sauna or personal training? <strong>Call the club</strong>, stop by any hour, or send a message below.
           </p>
         }
         actions={
