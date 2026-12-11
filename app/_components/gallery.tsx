@@ -15,14 +15,18 @@ const ALL = [
   { ...PHOTOS.machines, tag: "Selectorized" },
   { ...PHOTOS.mirrors, tag: "Leg day" },
   { ...PHOTOS.members, tag: "Members" },
+  { ...PHOTOS.neon, tag: "Neon sign" },
+  { ...PHOTOS.saunaInside, tag: "Sauna" },
+  { ...PHOTOS.roomCardio, tag: "Cardio" },
+  { ...PHOTOS.roomBench, tag: "Benches" },
 ];
 /** copies of each column's set; enough that the column always overfills the view while it loops */
 const SETS_PER_COL = 4;
 // every photo appears in exactly one column
 const COLUMNS = [
-  [ALL[0], ALL[1]],
-  [ALL[3], ALL[6], ALL[4]],
-  [ALL[2], ALL[5]],
+  [ALL[0], ALL[7], ALL[1], ALL[10]],
+  [ALL[3], ALL[6], ALL[4], ALL[8]],
+  [ALL[2], ALL[9], ALL[5]],
 ];
 
 /**

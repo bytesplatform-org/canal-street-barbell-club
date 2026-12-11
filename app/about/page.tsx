@@ -64,7 +64,7 @@ export default function AboutPage() {
             Sign up now
           </CTA>
         }
-        image={{ src: PHOTOS.racks.src, alt: PHOTOS.racks.alt, position: "50% 60%" }}
+        image={{ ...PHOTOS.neonSide, position: "50% 42%" }}
       />
 
       {/* numbers */}
@@ -136,7 +136,7 @@ export default function AboutPage() {
           {/* photos then and now */}
           <div className="mt-28 grid items-center gap-12 lg:grid-cols-2">
             <div className="grid grid-cols-2 gap-3">
-              {[PHOTOS.members, PHOTOS.floor].map((p, i) => (
+              {[PHOTOS.members, PHOTOS.neon].map((p, i) => (
                 <div key={p.src} data-clip className={`relative overflow-hidden rounded-[24px] bg-coal ${i ? "mt-16 aspect-[3/4]" : "aspect-[3/4]"}`}>
                   <div data-parallax="10" className="absolute -inset-y-[14%] inset-x-0">
                     <Image src={p.src} alt={p.alt} fill sizes="(min-width: 1024px) 25vw, 50vw" className="object-cover" />

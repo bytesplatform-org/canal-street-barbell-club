@@ -9,8 +9,8 @@ import { ArrowLeft, ArrowRight, ArrowUpRight, Chip, CTA } from "./ui";
 const ZONES = [
   { ...PHOTOS.racks, name: "Power zone", caption: "Racks, bars and plates for squats, presses and pulls." },
   { ...PHOTOS.floor, name: "Machine floor", caption: "Row after row of pin-loaded machines." },
-  { ...PHOTOS.cables, name: "Cable station", caption: "Cables and selectorized gear along the mirror wall." },
-  { ...PHOTOS.hexRoom, name: "The hex room", caption: "Daylight, mirrors and that ceiling." },
+  { ...PHOTOS.roomIron, name: "Free weights", caption: "Benches, bars and plate trees for pressing days." },
+  { ...PHOTOS.saunaOutside, name: "The sauna", caption: "A wooden sauna on the gym floor, open 24/7 for members." },
 ];
 
 /** Which slot a zone sits in for a given active index (see .zone-card in globals.css). */

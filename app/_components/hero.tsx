@@ -95,17 +95,21 @@ export function Hero() {
       <div data-frame className="relative h-full overflow-hidden rounded-[22px] bg-ink sm:rounded-[28px] [perspective:1200px]">
         <div data-photo className={`absolute inset-0 transition-opacity duration-700 ${glReady ? "opacity-0" : "opacity-100"}`}>
           <Image
-            src="/images/hero.jpg"
-            alt="An athlete running on a treadmill in a dark gym"
+            src="/images/hero-racks.jpg"
+            alt="Two black power racks in front of the mirror wall under the hexagon lights, with the club logo mat on the floor"
             fill
             sizes="100vw"
             loading="eager"
             preload
             fetchPriority="high"
-            className="object-cover object-[60%_50%]"
+            className="object-cover object-[55%_55%]"
           />
         </div>
         <canvas ref={canvas} className="absolute inset-0 size-full" aria-hidden />
+        {/* the photo is bright (white walls, lit ceiling), so shade behind the headline and the cards */}
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-ink/85 via-ink/45 to-ink/10" aria-hidden />
+        <div className="pointer-events-none absolute inset-x-0 top-0 h-1/4 bg-gradient-to-b from-ink/75 to-transparent" aria-hidden />
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-ink/80 to-transparent" aria-hidden />
 
         <div data-copy className="absolute inset-x-0 top-[17%] px-5 sm:top-[19%] sm:px-10 lg:px-14">
           <h1 className="text-[clamp(2.6rem,5.4vw,5.9rem)] leading-[1.02] font-semibold tracking-[-0.035em] text-bone">
@@ -141,7 +145,7 @@ export function Hero() {
           <div data-card className="hidden rounded-[20px] bg-chalk p-5 text-ink md:block">
             <div className="flex items-center gap-4">
               <div className="flex -space-x-3">
-                {[PHOTOS.racks, PHOTOS.hexRoom, PHOTOS.cables].map((p) => (
+                {[PHOTOS.neon, PHOTOS.saunaOutside, PHOTOS.roomIron].map((p) => (
                   <div key={p.src} className="relative size-11 overflow-hidden rounded-full bg-ash ring-2 ring-chalk">
                     <Image src={p.src} alt={p.alt} fill sizes="44px" className="object-cover" />
                   </div>

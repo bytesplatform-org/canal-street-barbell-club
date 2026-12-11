@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { FaqList } from "../_components/faq";
 import { Marquee } from "../_components/page/marquee";
 import { PageHero } from "../_components/page/hero";
@@ -6,7 +7,7 @@ import { PageShell } from "../_components/page/shell";
 import { Sauna } from "../_components/sauna";
 import { CTA, Eyebrow, Lines, Price } from "../_components/ui";
 import { FAQ_GROUPS, GYM_MONTHLY, SAUNA_PLANS } from "../_lib/content";
-import { CLUB, LINKS } from "../_lib/site";
+import { CLUB, LINKS, PHOTOS } from "../_lib/site";
 
 const [PACK, MONTH] = SAUNA_PLANS;
 
@@ -55,6 +56,7 @@ export default function SaunaPage() {
       <PageHero
         crumb="Sauna"
         lines={["Heat,", "any hour."]}
+        image={{ ...PHOTOS.saunaOutside, position: "50% 52%" }}
         intro={
           <p>
             A sauna in Nelsonville, a short drive from Athens, <strong>with no gym membership needed</strong>. Grab a 5 session pack or go unlimited, with no signup fee either way.
@@ -177,6 +179,13 @@ export default function SaunaPage() {
               <p data-up className="mt-6 max-w-sm text-lg text-ink/65">
                 It&apos;s a shared room, often with nobody from the club around. A few simple rules keep it clean, safe and pleasant.
               </p>
+              <div className="mt-10 grid max-w-md grid-cols-2 gap-3">
+                {[PHOTOS.saunaInside, PHOTOS.saunaBenches].map((p, i) => (
+                  <div key={p.src} data-clip className={`relative aspect-[3/4] overflow-hidden rounded-[22px] bg-coal ${i ? "mt-10" : ""}`}>
+                    <Image src={p.src} alt={p.alt} fill sizes="(min-width: 1024px) 220px, 50vw" className="object-cover" />
+                  </div>
+                ))}
+              </div>
             </div>
             <ol data-stagger className="divide-y divide-ink/10 border-y border-ink/10">
               {ETIQUETTE.map((r, i) => (
